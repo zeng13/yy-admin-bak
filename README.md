@@ -53,15 +53,8 @@ YY-Admin
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
 
-## 🍎效果截图
-<table>
-    <tr>
-        <td><img src="https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486751.png"/></td>
-        <td><img src="https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png"/></td>
-    </tr>
-</table>
 
-## 界面展示
+## 🍎界面展示
 
 ### 登录界面
 ![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
