@@ -89,9 +89,12 @@ namespace YY.Admin.ViewModels.Login
                 if (response.Success)
                 {
                     // 登录成功，打开主窗口
+                    var container = ContainerLocator.Current;
+                    var mainWindow = container.Resolve<MainWindow>();
                     Application.Current.MainWindow?.Hide();
-                    var mainWindow = new MainWindow();
                     Application.Current.MainWindow = mainWindow;
+                    //把窗口和RegionManager 绑定一下即可
+                    RegionManager.SetRegionManager(mainWindow, _regionManager);
                     mainWindow.Show();
                 }
                 else

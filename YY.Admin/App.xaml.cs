@@ -4,6 +4,7 @@ using YY.Admin.Services;
 using YY.Admin.ViewModels.Login;
 using YY.Admin.ViewModels;
 using YY.Admin.Views;
+using System.Windows.Controls;
 namespace YY.Admin
 {
     /// <summary>
@@ -25,7 +26,7 @@ namespace YY.Admin
 
             // 注册所有需要导航的视图
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
-            //containerRegistry.RegisterForNavigation<UserManagementView>("UserManagementView");
+            containerRegistry.RegisterForNavigation<UserManagementView>("UserManagementView");
             //containerRegistry.RegisterForNavigation<RoleManagementView>("RoleManagementView");
             //containerRegistry.RegisterForNavigation<PermissionManagementView>("PermissionManagementView");
             //containerRegistry.RegisterForNavigation<OrderManagementView>("OrderManagementView");

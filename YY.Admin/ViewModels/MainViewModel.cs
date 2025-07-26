@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
 using YY.Admin.Core.Models;
 using YY.Admin.Services;
 using YY.Admin.Views;
@@ -42,13 +43,12 @@ namespace YY.Admin.ViewModels
             LogoutCommand = new DelegateCommand(async () => await LogoutAsync());
             NavigateCommand = new DelegateCommand<MenuItem>(Navigate);
             // 默认导航到仪表盘
-            _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
-            var region = _regionManager.Regions["ContentRegion"];
-            if (region == null)
+            // 延迟初始导航
+            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
-                Debug.WriteLine("内容区域未找到!");
-            }
-
+                // 确保视图已加载后再导航
+                _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
+            }), DispatcherPriority.ContextIdle);
 
         }
 
@@ -74,7 +74,7 @@ namespace YY.Admin.ViewModels
             MenuItems.Add(new MenuItem { Name = "仪表盘", Icon = "DashboardOutlined", ViewName = nameof(DashboardView) });
 
             var systemMenu = new MenuItem { Name = "系统管理", Icon = "SettingOutlined" };
-            systemMenu.Children.Add(new MenuItem { Name = "用户管理", Icon = "UserOutlined", ViewName = "UserManagementView" });
+            systemMenu.Children.Add(new MenuItem { Name = "用户管理", Icon = "UserOutlined", ViewName = nameof(UserManagementView) });
             systemMenu.Children.Add(new MenuItem { Name = "角色管理", Icon = "TeamOutlined", ViewName = "RoleManagementView" });
             systemMenu.Children.Add(new MenuItem { Name = "权限管理", Icon = "SafetyOutlined", ViewName = "PermissionManagementView" });
             MenuItems.Add(systemMenu);
@@ -93,6 +93,7 @@ namespace YY.Admin.ViewModels
             CurrentUser = user;
         }
 
+       
         private void Navigate(MenuItem? menuItem)
         {
             if (menuItem != null && !string.IsNullOrEmpty(menuItem.ViewName))
@@ -101,6 +102,7 @@ namespace YY.Admin.ViewModels
                 {
                     Debug.WriteLine($"导航到: {menuItem.ViewName}");
                     SelectedMenuItem = menuItem;
+                    var region = _regionManager.Regions["ContentRegion"];
                     _regionManager.RequestNavigate("ContentRegion", menuItem.ViewName);
                 }
                 catch (Exception ex)
@@ -108,17 +110,6 @@ namespace YY.Admin.ViewModels
                     Debug.WriteLine($"导航错误: {ex.Message}");
                     Growl.Error($"无法打开 {menuItem.Name}: {ex.Message}");
                 }
-            }
-        }
-        private void NavigationCompleted(NavigationResult result)
-        {
-            if (!result.Success)
-            {
-                Growl.Error($"导航失败");
-            }
-            else
-            {
-                Debug.WriteLine("导航成功");
             }
         }
 

@@ -157,47 +157,6 @@
                         </HierarchicalDataTemplate>
                     </TreeView.ItemTemplate>
                 </TreeView>
-                <!--<TreeView
-                    x:Name="MenuTree" 
-                    ItemsSource="{Binding MenuItems}"
-                     SelectedItemChanged="TreeView_SelectedItemChanged"
-                          Background="Transparent"
-                          BorderThickness="0"
-                          Margin="0,10">
-                    <TreeView.ItemContainerStyle>
-                        <Style TargetType="TreeViewItem" BasedOn="{StaticResource TreeViewItemBaseStyle}">
-                            <Setter Property="IsExpanded" Value="True"/>
-                            <Setter Property="Foreground" Value="White"/>
-                            <Setter Property="FontSize" Value="14"/>
-                            <Setter Property="Padding" Value="0"/>
-                            <Setter Property="Margin" Value="0"/>
-                            <EventSetter Event="MouseLeftButtonUp" Handler="TreeViewItem_MouseLeftButtonUp"/>
-                        </Style>
-                    </TreeView.ItemContainerStyle>
-                    <TreeView.ItemTemplate>
-                        <HierarchicalDataTemplate ItemsSource="{Binding Children}">
-                            <StackPanel Orientation="Horizontal" 
-                                        Height="40"
-                                        Background="Transparent"
-                                        Cursor="Hand">
-                                <StackPanel.InputBindings>
-                                    <MouseBinding MouseAction="LeftClick" 
-                                                  Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=TreeView}}"
-                                                  CommandParameter="{Binding}"/>
-                                </StackPanel.InputBindings>
-                                <TextBlock Text="&#xE7C3;" 
-                                           FontFamily="Segoe MDL2 Assets"
-                                           FontSize="16"
-                                           Foreground="#B0FFFFFF"
-                                           VerticalAlignment="Center"
-                                           Margin="20,0,12,0"/>
-                                <TextBlock Text="{Binding Name}"
-                                           VerticalAlignment="Center"
-                                           Foreground="White"/>
-                            </StackPanel>
-                        </HierarchicalDataTemplate>
-                    </TreeView.ItemTemplate>
-                </TreeView>-->
             </ScrollViewer>
         </Border>
 
