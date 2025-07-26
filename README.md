@@ -56,5 +56,6 @@ YY-Admin
 ### 主界面布局
 ![登录页](https://gitee.com/peng_xi_wei/yy-admin/blob/master/doc/1753498486751.png)
 ![首页](https://gitee.com/peng_xi_wei/yy-admin/blob/master/doc/1753498486755.png)
+![Image](http://gitee.com/static/images/logo.gif?20171106)
 ### 参与贡献
-欢迎贡献代码，共同打造更好的 WPF 管理框架！
+欢迎贡献代码，共同打造更好的 WPF 管理框架！> 这里输入引用文本
