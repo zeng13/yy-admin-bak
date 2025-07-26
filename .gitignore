@@ -1,0 +1,11 @@
+﻿################################################################################
+# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
+################################################################################
+
+/.vs/YY.Admin.Entry/FileContentIndex
+/YY.Admin/bin/Debug/net8.0-windows
+/YY.Admin/obj
+/YY.Admin.Core/YY.Admin.Core/bin/Debug/net8.0
+/YY.Admin.Core/YY.Admin.Core/obj
+/YY.Admin.Services/YY.Admin.Services/bin/Debug/net8.0
+/YY.Admin.Services/YY.Admin.Services/obj
