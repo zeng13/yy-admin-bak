@@ -33,3 +33,21 @@ YY-Admin 使开发者能够专注于业务逻辑实现，大幅提升开发效�
 | 验证         | FluentValidation | -          | 数据验证解决方案         |
 
 ### 架构设计
+YY-Admin
+├── YY.Admin.Core # 核心公共组件
+│ ├── Models # 数据模型
+│ ├── Enums # 枚举类型
+│ └── Extensions # 扩展方法
+├── YY.Admin.Services # 业务服务层
+│ ├── AuthService.cs # 认证服务
+│ ├── UserService.cs # 用户服务
+│ └── ... # 其他业务服务
+├── YY.Admin.Views # 视图层
+│ ├── LoginWindow.xaml # 登录窗口
+│ ├── MainWindow.xaml # 主窗口
+│ └── ... # 功能视图
+├── YY.Admin.ViewModels # 视图模型层
+│ ├── LoginViewModel.cs # 登录逻辑
+│ ├── MainViewModel.cs # 主窗口逻辑
+│ └── ... # 其他视图模型
+└── App.xaml.cs # 应用入口和配置
