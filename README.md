@@ -64,10 +64,10 @@ YY-Admin
 ## 界面展示
 
 ### 登录界面
-![登录页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png)
+![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
 
 ### 主界面
-![首页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png)
+![首页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
 
 ## 参与贡献
 欢迎贡献代码，共同打造更好的 WPF 管理框架！
