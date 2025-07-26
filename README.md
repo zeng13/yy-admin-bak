@@ -56,13 +56,10 @@ YY-Admin
 ## 界面展示
 
 ### 登录界面
-![登录页](https://gitee.com/beijing-changting/PandaWiki/raw/main/images/screenshot-2.png)
+![登录页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png)
 
 ### 主界面
 ![首页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png)
-
-### 系统架构图
-![架构图](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/architecture.png)
 
 ## 参与贡献
 欢迎贡献代码，共同打造更好的 WPF 管理框架！
