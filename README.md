@@ -1,6 +1,6 @@
 # YY-Admin WPF 后端通用框架
 ## 🍎界面展示
-![输入图片说明](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
+
 ### 登录界面
 ![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
 
