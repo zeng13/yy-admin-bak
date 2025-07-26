@@ -1,5 +1,11 @@
 # YY-Admin WPF 后端通用框架
+## 🍎界面展示
+![输入图片说明](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
+### 登录界面
+![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
 
+### 主界面
+![首页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
 ## 介绍
 
 YY-Admin 是一个基于 WPF 的现代后端管理系统通用框架，专为快速构建企业级管理后台而设计。  
@@ -52,15 +58,6 @@ YY-Admin
 │   ├── MainViewModel.cs   # 主窗口逻辑
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
-
-
-## 🍎界面展示
-![输入图片说明](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
-### 登录界面
-![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
-
-### 主界面
-![首页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
 
 ## 参与贡献
 欢迎贡献代码，共同打造更好的 WPF 管理框架！
