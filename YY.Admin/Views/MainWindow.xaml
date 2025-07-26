@@ -3,6 +3,7 @@
            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
            xmlns:hc="https://handyorg.github.io/handycontrol"
            xmlns:prism="http://prismlibrary.com/"
+           xmlns:converters="clr-namespace:YY.Admin.Converters" 
            prism:ViewModelLocator.AutoWireViewModel="True"
            xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
            Title="{Binding Title}"
@@ -61,7 +62,7 @@
                             Margin="20,0">
 
                     <!-- 通知 -->
-                    <Button Margin="5" Style="{StaticResource ButtonIcon}" hc:IconElement.Geometry="{StaticResource CloseGeometry}"/>
+                    <Button Margin="5"  Style="{StaticResource ButtonIcon}" Foreground="Red" hc:IconElement.Geometry="{StaticResource Notice}"/>    
                     <!-- 用户信息 -->
                     <StackPanel Orientation="Horizontal" 
                                 VerticalAlignment="Center"
@@ -86,7 +87,7 @@
                         </StackPanel>
                     </StackPanel>
                     <!-- 下拉菜单 -->
-                    <Button Margin="5" Style="{StaticResource ButtonIcon.Small}" Click="UserMenuButton_Click" hc:IconElement.Geometry="{StaticResource UpDownGeometry}">
+                    <Button Margin="5" Style="{StaticResource ButtonIcon.Small}" Click="UserMenuButton_Click" hc:IconElement.Geometry="{StaticResource ArrowDown}">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="UserContextMenu">
                                 <MenuItem Header="个人设置">
@@ -119,14 +120,17 @@
                 Effect="{StaticResource EffectShadow2}">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled">
-                <!-- 修改 TreeView 部分 -->
                 <TreeView
-                x:Name="MenuTree" 
-                ItemsSource="{Binding MenuItems}"
-                SelectedItemChanged="TreeView_SelectedItemChanged"
-                Background="Transparent"
-                BorderThickness="0"
-                Margin="0,10">
+                    x:Name="MenuTree" 
+                    ItemsSource="{Binding MenuItems}"
+                     SelectedItemChanged="TreeView_SelectedItemChanged"
+                          Background="Transparent"
+                          BorderThickness="0"
+                          Margin="0,10">
+                    <!-- 添加资源部分 -->
+                    <TreeView.Resources>
+                        <converters:IconKeyToGeometryConverter x:Key="IconConverter"/>
+                    </TreeView.Resources>
                     <TreeView.ItemContainerStyle>
                         <Style TargetType="TreeViewItem" BasedOn="{StaticResource TreeViewItemBaseStyle}">
                             <Setter Property="IsExpanded" Value="True"/>
@@ -134,29 +138,37 @@
                             <Setter Property="FontSize" Value="14"/>
                             <Setter Property="Padding" Value="0"/>
                             <Setter Property="Margin" Value="0"/>
-                            <!-- 移除 MouseLeftButtonUp 事件 -->
+                            <EventSetter Event="MouseLeftButtonUp" Handler="TreeViewItem_MouseLeftButtonUp"/>
                         </Style>
                     </TreeView.ItemContainerStyle>
                     <TreeView.ItemTemplate>
                         <HierarchicalDataTemplate ItemsSource="{Binding Children}">
                             <StackPanel Orientation="Horizontal" 
-                        Height="40"
-                        Background="Transparent"
-                        Cursor="Hand">
-                                <!-- 移除 InputBindings -->
-                                <TextBlock Text="&#xE7C3;" 
-                           FontFamily="Segoe MDL2 Assets"
-                           FontSize="16"
-                           Foreground="#B0FFFFFF"
-                           VerticalAlignment="Center"
-                           Margin="20,0,12,0"/>
+                                        Height="40"
+                                        Background="Transparent"
+                                        Cursor="Hand">
+                                <StackPanel.InputBindings>
+                                    <MouseBinding MouseAction="LeftClick" 
+                                                  Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=TreeView}}"
+                                                  CommandParameter="{Binding}"/>
+                                </StackPanel.InputBindings>
+
+                                <!-- 修改图标绑定 -->
+                                <Path Data="{Binding Icon, Converter={StaticResource IconConverter}}"
+                                  Fill="#B0FFFFFF"
+                                  Width="16"
+                                  Height="16"
+                                  Stretch="Uniform"
+                                  VerticalAlignment="Center"
+                                  Margin="20,0,12,0"/>
                                 <TextBlock Text="{Binding Name}"
-                           VerticalAlignment="Center"
-                           Foreground="White"/>
+                                   VerticalAlignment="Center"
+                                   Foreground="White"/>
                             </StackPanel>
                         </HierarchicalDataTemplate>
                     </TreeView.ItemTemplate>
                 </TreeView>
+
             </ScrollViewer>
         </Border>
 

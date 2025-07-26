@@ -18,6 +18,7 @@ namespace YY.Admin.ViewModels
     {
         public string Name { get; set; } = string.Empty;
         public string Icon { get; set; } = string.Empty;
+        // 图标可以是资源键或路径数据
         public string ViewName { get; set; } = string.Empty;
         public ObservableCollection<MenuItem> Children { get; set; } = new();
     }
@@ -73,27 +74,15 @@ namespace YY.Admin.ViewModels
         {
             MenuItems.Add(new MenuItem { Name = "仪表盘", Icon = "DashboardOutlined", ViewName = nameof(DashboardView) });
 
-            var systemMenu = new MenuItem { Name = "系统管理", Icon = "SettingOutlined" };
+            var systemMenu = new MenuItem { Name = "系统管理", Icon = "HomeIcon" };
             systemMenu.Children.Add(new MenuItem { Name = "用户管理", Icon = "UserOutlined", ViewName = nameof(UserManagementView) });
             systemMenu.Children.Add(new MenuItem { Name = "角色管理", Icon = "TeamOutlined", ViewName = "RoleManagementView" });
-            systemMenu.Children.Add(new MenuItem { Name = "权限管理", Icon = "SafetyOutlined", ViewName = "PermissionManagementView" });
             MenuItems.Add(systemMenu);
-
-            var businessMenu = new MenuItem { Name = "业务管理", Icon = "AppstoreOutlined" };
-            businessMenu.Children.Add(new MenuItem { Name = "订单管理", Icon = "ShoppingOutlined", ViewName = "OrderManagementView" });
-            businessMenu.Children.Add(new MenuItem { Name = "产品管理", Icon = "ShopOutlined", ViewName = "ProductManagementView" });
-            MenuItems.Add(businessMenu);
-
-            MenuItems.Add(new MenuItem { Name = "报表统计", Icon = "BarChartOutlined", ViewName = "ReportView" });
-            MenuItems.Add(new MenuItem { Name = "系统监控", Icon = "MonitorOutlined", ViewName = "MonitorView" });
         }
-
         private void OnUserChanged(object? sender, User? user)
         {
             CurrentUser = user;
         }
-
-       
         private void Navigate(MenuItem? menuItem)
         {
             if (menuItem != null && !string.IsNullOrEmpty(menuItem.ViewName))
