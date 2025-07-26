@@ -56,7 +56,7 @@ YY-Admin
 ## 界面展示
 
 ### 登录界面
-![登录页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486751.png)
+![登录页](https://gitee.com/beijing-changting/PandaWiki/raw/main/images/screenshot-2.png)
 
 ### 主界面
 ![首页](https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png)
