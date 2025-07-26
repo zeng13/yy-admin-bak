@@ -1,4 +1,11 @@
 # YY-Admin WPF 后端通用框架
+## 🍎效果截图
+<table>
+    <tr>
+        <td><img src="https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486751.png"/></td>
+         <td><img src="https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png"/></td>
+    </tr>
+</table>
 
 ## 介绍
 
@@ -33,7 +40,6 @@ YY-Admin 使开发者能够专注于业务逻辑实现，大幅提升开发效�
 | 验证         | FluentValidation | -          | 数据验证解决方案         |
 
 ### 架构设计
-
 ```text
 YY-Admin
 ├── YY.Admin.Core          # 核心公共组件
@@ -53,7 +59,6 @@ YY-Admin
 │   ├── MainViewModel.cs   # 主窗口逻辑
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
-### 主界面布局
 
-### 参与贡献
+## 参与贡献
 欢迎贡献代码，共同打造更好的 WPF 管理框架！
