@@ -1,3 +1,4 @@
+# YY-Admin WPF 后端通用框架
 ## 🍎效果截图
 <table>
     <tr>
@@ -5,15 +6,6 @@
          <td><img src="https://gitee.com/peng_xi_wei/yy-admin/raw/master/doc/1753498486755.png"/></td>
     </tr>
 </table>
-
-# YY-Admin WPF 后端通用框架
-## 🍎界面展示
-
-### 登录界面
-![登录页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789649813573.png)
-
-### 主界面
-![首页](https://ourvend-nnj.oss-cn-hangzhou.aliyuncs.com/Upload/2025/07/26/701789613387845.png)
 ## 介绍
 
 YY-Admin 是一个基于 WPF 的现代后端管理系统通用框架，专为快速构建企业级管理后台而设计。  
