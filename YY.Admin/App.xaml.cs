@@ -5,6 +5,7 @@ using YY.Admin.ViewModels.Login;
 using YY.Admin.ViewModels;
 using YY.Admin.Views;
 using System.Windows.Controls;
+using YY.Admin.Core.SqlSugar;
 namespace YY.Admin
 {
     /// <summary>
@@ -20,6 +21,8 @@ namespace YY.Admin
         // Bootstrapper中注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            // 注册数据库上下文
+            containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
             // 服务注册
             containerRegistry.RegisterSingleton<IAuthService, AuthService>();
             containerRegistry.RegisterSingleton<IUserService, UserService>();

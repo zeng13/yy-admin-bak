@@ -20,7 +20,7 @@ namespace YY.Admin.ViewModels
         public string Icon { get; set; } = string.Empty;
         // 图标可以是资源键或路径数据
         public string ViewName { get; set; } = string.Empty;
-        public ObservableCollection<MenuItem> Children { get; set; } = new();
+        public ObservableCollection<MenuItem> Children { get; set; } = [];
     }
 
     public class MainViewModel : BaseViewModel
@@ -59,7 +59,7 @@ namespace YY.Admin.ViewModels
             set => SetProperty(ref _currentUser, value);
         }
 
-        public ObservableCollection<MenuItem> MenuItems { get; } = new();
+        public ObservableCollection<MenuItem> MenuItems { get; } = [];
 
         public MenuItem? SelectedMenuItem
         {
