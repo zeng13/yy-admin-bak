@@ -1,4 +1,8 @@
- 
+
+
+using System.Collections;
+using System.Reflection;
+using YY.Admin.Core.Option;
 
 namespace YY.Admin.Core.SeedData;
 
@@ -14,13 +18,7 @@ public class SysTenantMenuSeedData : ISqlSugarEntitySeedData<SysTenantMenu>
     /// <returns></returns>
     public IEnumerable<SysTenantMenu> HasData()
     {
-        return null;
-        //return App.GetService<SysTenantService>().GetTenantDefaultMenuList()
-        //    .Select(u => new SysTenantMenu
-        //    {
-        //        Id = CommonUtil.GetFixedHashCode("" + SqlSugarConst.DefaultTenantId + u.MenuId, 1300000000000),
-        //        TenantId = SqlSugarConst.DefaultTenantId,
-        //        MenuId = u.MenuId
-        //    });
+        return new List<SysTenantMenu>();
     }
+
 }

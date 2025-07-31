@@ -191,7 +191,7 @@ namespace YY.Admin.Core.SqlSugar
             //// 初始化视图
             //if (config.DbSettings.EnableInitView) InitView(dbProvider);
             // 初始化种子数据
-            //if (config.SeedSettings.EnableInitSeed) InitSeedData(db, config);
+            if (config.SeedSettings.EnableInitSeed) InitSeedData(db, config);
         }
         /// <summary>
         /// 初始化种子数据
