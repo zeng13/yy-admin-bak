@@ -10,4 +10,10 @@
     <ProjectReference Include="..\..\YY.Admin.Core\YY.Admin.Core\YY.Admin.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Configuration\appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

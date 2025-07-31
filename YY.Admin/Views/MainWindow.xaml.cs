@@ -1,17 +1,13 @@
 ﻿using System.Text;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using YY.Admin.ViewModels;
 using MenuItem = YY.Admin.ViewModels.MenuItem;
 using HandyControl.Controls;
 using Window = HandyControl.Controls.Window;
+using SqlSugar;
+using YY.Admin.Core;
 namespace YY.Admin.Views
 {
     /// <summary>

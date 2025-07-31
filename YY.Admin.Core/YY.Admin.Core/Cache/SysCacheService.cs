@@ -1,25 +1,22 @@
-﻿using Microsoft.Identity.Client;
+﻿
 using NewLife.Caching;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Web;
+using YY.Admin.Core.Option;
 
 namespace YY.Admin.Core
 {
     public class SysCacheService : ISysCacheService
     {
-        private static ICacheProvider _cacheProvider;
-        private readonly YY.Admin.Core.Option.CacheOptions _cacheOptions;
+        private readonly ICacheProvider _cacheProvider;
+        private readonly BaseCacheOptions _cacheOptions;
 
-        public SysCacheService(ICacheProvider cacheProvider)
+        public SysCacheService(ICacheProvider provider, BaseCacheOptions cacheOptions)
         {
-            _cacheProvider = cacheProvider;
-            _cacheOptions.Prefix = "yy.admin";
+            _cacheProvider = provider;
+            _cacheOptions = cacheOptions;
         }
 
         /// <summary>

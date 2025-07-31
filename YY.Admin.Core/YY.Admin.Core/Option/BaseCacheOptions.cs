@@ -11,8 +11,9 @@ namespace YY.Admin.Core.Option
     /// <summary>
     /// 缓存配置选项
     /// </summary>
-    public sealed class CacheOptions
+    public sealed class BaseCacheOptions
     {
+        public const string SectionName = "Cache";
         /// <summary>
         /// 缓存前缀
         /// </summary>

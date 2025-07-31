@@ -7,6 +7,16 @@ using System.Windows.Controls;
 using YY.Admin.Core.SqlSugar;
 using YY.Admin.Application.Service;
 using YY.Admin.Core;
+using Microsoft.Extensions.Configuration;
+using System.IO;
+using NewLife.Caching;
+using SqlSugar;
+using Microsoft.Extensions.Options;
+using YY.Admin.Core.Option;
+using Prism.Ioc;
+using Microsoft.Identity.Client;
+using System.Configuration;
+using NewLife.Caching.Services;
 namespace YY.Admin
 {
     /// <summary>
@@ -14,18 +24,27 @@ namespace YY.Admin
     /// </summary>
     public partial class App : PrismApplication
     {
+        private IConfiguration _configuration;
         protected override Window CreateShell()
         {
             return Container.Resolve<LoginWindow>();
         }
-
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            // 构建配置
+            _configuration = new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("./Configuration/appsettings.json", optional: false, reloadOnChange: true)
+                .Build();
+            base.OnStartup(e);
+        }
         //注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            // 注册缓存服务
+            containerRegistry.AddNewLifeCache(_configuration);
             // 注册数据库上下文
             containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
-            // 注册缓存服务
-            containerRegistry.RegisterSingleton<ISysCacheService, SysCacheService>();
 
             // 服务注册
             containerRegistry.RegisterSingleton<IAuthService, AuthService>();
@@ -45,6 +64,8 @@ namespace YY.Admin
             containerRegistry.RegisterForNavigation<LoginWindow, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MainWindow, MainViewModel>();
         }
+      
+
     }
 
 }
