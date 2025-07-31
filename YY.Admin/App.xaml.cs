@@ -17,6 +17,7 @@ using Prism.Ioc;
 using Microsoft.Identity.Client;
 using System.Configuration;
 using NewLife.Caching.Services;
+using YY.Admin.Setup;
 namespace YY.Admin
 {
     /// <summary>
@@ -41,6 +42,8 @@ namespace YY.Admin
         //注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            //项目配置选项
+            containerRegistry.AddProjectOptions(_configuration);
             // 注册缓存服务
             containerRegistry.AddNewLifeCache(_configuration);
             // 注册数据库上下文
