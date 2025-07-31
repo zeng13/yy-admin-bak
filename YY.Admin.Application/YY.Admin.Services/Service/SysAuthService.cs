@@ -10,13 +10,13 @@ using YY.Admin.Core.SqlSugar;
 
 namespace YY.Admin.Application.Service
 {
-    public class AuthService : IAuthService
+    public class SysAuthService : ISysAuthService
     {
         private User? _currentUser;
         public User? CurrentUser => _currentUser;
         public event EventHandler<User?>? UserChanged;
         private readonly ISqlSugarDbContext _dbContext;
-        public AuthService(ISqlSugarDbContext dbContext) {
+        public SysAuthService(ISqlSugarDbContext dbContext) {
             _dbContext=dbContext;
         }
         public async Task<LoginResponse> LoginAsync(LoginRequest request)

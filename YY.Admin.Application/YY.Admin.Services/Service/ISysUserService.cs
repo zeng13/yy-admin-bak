@@ -7,7 +7,7 @@ using YY.Admin.Core.Models;
 
 namespace YY.Admin.Application.Service
 {
-    public interface IUserService
+    public interface ISysUserService
     {
         Task<List<User>> GetUsersAsync();
         Task<User?> GetUserByIdAsync(int id);

@@ -27,9 +27,9 @@ namespace YY.Admin.ViewModels
 
     public class DashboardViewModel : BaseViewModel
     {
-        private readonly IUserService _userService;
+        private readonly ISysUserService _userService;
 
-        public DashboardViewModel(IUserService userService)
+        public DashboardViewModel(ISysUserService userService)
         {
             _userService = userService;
             Title = "仪表盘";

@@ -7,7 +7,7 @@ using YY.Admin.Core.Models;
 
 namespace YY.Admin.Application.Service
 {
-    public interface IAuthService
+    public interface ISysAuthService
     {
         Task<LoginResponse> LoginAsync(LoginRequest request);
         Task LogoutAsync();

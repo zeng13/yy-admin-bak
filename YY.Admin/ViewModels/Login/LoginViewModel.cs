@@ -18,14 +18,14 @@ namespace YY.Admin.ViewModels.Login
     // ViewModels/LoginViewModel.cs
     public class LoginViewModel : BaseViewModel
     {
-        private readonly IAuthService _authService;
+        private readonly ISysAuthService _authService;
         private readonly IRegionManager _regionManager;
         private string _username = "admin";
         private string _password = "123456";
         private bool _rememberMe;
         private string _loginMessage = string.Empty;
 
-        public LoginViewModel(IAuthService authService, IRegionManager regionManager)
+        public LoginViewModel(ISysAuthService authService, IRegionManager regionManager)
         {
             _authService = authService;
             _regionManager = regionManager;

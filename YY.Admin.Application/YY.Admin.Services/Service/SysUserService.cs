@@ -7,7 +7,7 @@ using YY.Admin.Core.Models;
 
 namespace YY.Admin.Application.Service
 {
-    public class UserService : IUserService
+    public class SysUserService : ISysUserService
     {
         // 模拟数据，实际使用时连接数据库
         private readonly List<User> _users = new()

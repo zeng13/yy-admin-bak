@@ -25,12 +25,12 @@ namespace YY.Admin.ViewModels
 
     public class MainViewModel : BaseViewModel
     {
-        private readonly IAuthService _authService;
+        private readonly ISysAuthService _authService;
         private readonly IRegionManager _regionManager;
         private User? _currentUser;
         private MenuItem? _selectedMenuItem;
 
-        public MainViewModel(IAuthService authService, IRegionManager regionManager)
+        public MainViewModel(ISysAuthService authService, IRegionManager regionManager)
         {
             _authService = authService;
             _regionManager = regionManager;

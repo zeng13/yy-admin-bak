@@ -50,8 +50,8 @@ namespace YY.Admin
             containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
 
             // 服务注册
-            containerRegistry.RegisterSingleton<IAuthService, AuthService>();
-            containerRegistry.RegisterSingleton<IUserService, UserService>();
+            containerRegistry.RegisterSingleton<ISysAuthService, SysAuthService>();
+            containerRegistry.RegisterSingleton<ISysUserService, SysUserService>();
 
             // 注册所有需要导航的视图
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
