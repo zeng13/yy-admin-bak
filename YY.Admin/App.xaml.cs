@@ -6,6 +6,7 @@ using YY.Admin.Views;
 using System.Windows.Controls;
 using YY.Admin.Core.SqlSugar;
 using YY.Admin.Application.Service;
+using YY.Admin.Core;
 namespace YY.Admin
 {
     /// <summary>
@@ -18,11 +19,14 @@ namespace YY.Admin
             return Container.Resolve<LoginWindow>();
         }
 
-        // Bootstrapper中注册
+        //注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
             // 注册数据库上下文
             containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
+            // 注册缓存服务
+            containerRegistry.RegisterSingleton<ISysCacheService, SysCacheService>();
+
             // 服务注册
             containerRegistry.RegisterSingleton<IAuthService, AuthService>();
             containerRegistry.RegisterSingleton<IUserService, UserService>();
