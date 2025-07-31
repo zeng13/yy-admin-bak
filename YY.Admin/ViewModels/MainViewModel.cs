@@ -8,8 +8,8 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using YY.Admin.Application.Service;
 using YY.Admin.Core.Models;
-using YY.Admin.Services;
 using YY.Admin.Views;
 
 namespace YY.Admin.ViewModels
@@ -45,7 +45,7 @@ namespace YY.Admin.ViewModels
             NavigateCommand = new DelegateCommand<MenuItem>(Navigate);
             // 默认导航到仪表盘
             // 延迟初始导航
-            Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
                 // 确保视图已加载后再导航
                 _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
@@ -107,9 +107,9 @@ namespace YY.Admin.ViewModels
             await _authService.LogoutAsync();
 
             // 返回登录窗口
-            Application.Current.MainWindow?.Hide();
+            System.Windows.Application.Current.MainWindow?.Hide();
             var loginWindow = new LoginWindow();
-            Application.Current.MainWindow = loginWindow;
+            System.Windows.Application.Current.MainWindow = loginWindow;
             loginWindow.Show();
         }
     }

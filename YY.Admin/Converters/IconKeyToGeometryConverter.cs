@@ -17,7 +17,7 @@ namespace YY.Admin.Converters
             if (value is string iconKey && !string.IsNullOrEmpty(iconKey))
             {
                 // 尝试从资源字典中获取图标
-                var geometry = Application.Current.TryFindResource(iconKey) as Geometry;
+                var geometry = System.Windows.Application.Current.TryFindResource(iconKey) as Geometry;
 
                 // 如果找到直接返回
                 if (geometry != null) return geometry;

@@ -1,11 +1,11 @@
 ﻿
 using System.Windows;
-using YY.Admin.Services;
 using YY.Admin.ViewModels.Login;
 using YY.Admin.ViewModels;
 using YY.Admin.Views;
 using System.Windows.Controls;
 using YY.Admin.Core.SqlSugar;
+using YY.Admin.Application.Service;
 namespace YY.Admin
 {
     /// <summary>

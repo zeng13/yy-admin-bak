@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using YY.Admin.Core.Models;
 
-namespace YY.Admin.Services
+namespace YY.Admin.Application.Service
 {
     public class AuthService : IAuthService
     {

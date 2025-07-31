@@ -11,7 +11,7 @@ using HandyControl.Data;
 using HandyControl.Tools;
 using YY.Admin.Views;
 using YY.Admin.Core.Models;
-using YY.Admin.Services;
+using YY.Admin.Application.Service;
 
 namespace YY.Admin.ViewModels.Login
 {
@@ -91,8 +91,8 @@ namespace YY.Admin.ViewModels.Login
                     // 登录成功，打开主窗口
                     var container = ContainerLocator.Current;
                     var mainWindow = container.Resolve<MainWindow>();
-                    Application.Current.MainWindow?.Hide();
-                    Application.Current.MainWindow = mainWindow;
+                    System.Windows.Application.Current.MainWindow?.Hide();
+                    System.Windows.Application.Current.MainWindow = mainWindow;
                     //把窗口和RegionManager 绑定一下即可
                     RegionManager.SetRegionManager(mainWindow, _regionManager);
                     mainWindow.Show();
