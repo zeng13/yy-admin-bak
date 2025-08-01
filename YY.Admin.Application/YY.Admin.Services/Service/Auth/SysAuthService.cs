@@ -5,6 +5,7 @@ using System.Numerics;
 using System.Security.Cryptography;
 using YY.Admin.Application.Service.Config;
 using YY.Admin.Core.BusinessException;
+using YY.Admin.Core.Session;
 using YY.Admin.Core.Util;
 
 
@@ -70,6 +71,7 @@ namespace YY.Admin.Application.Service
                 if (VerifyPassword(request.Password, keyPasswordErrorTimes, passwordErrorTimes, user))
                 {
                     _currentUser = user;
+                    AppSession.CurrentUser = user; // 更新静态会话
                     UserChanged?.Invoke(this, _currentUser);
                     return new LoginOutput
                     {
@@ -111,7 +113,7 @@ namespace YY.Admin.Application.Service
         }
         public async Task LogoutAsync()
         {
-            await Task.Delay(100);
+            AppSession.CurrentUser = null; // 更新静态会话
             _currentUser = null;
             UserChanged?.Invoke(this, null);
         }

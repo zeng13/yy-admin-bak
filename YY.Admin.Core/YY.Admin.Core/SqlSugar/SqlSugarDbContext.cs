@@ -17,6 +17,7 @@ using Yitter.IdGenerator;
 using YY.Admin.Core.Const;
 using YY.Admin.Core.Extension;
 using YY.Admin.Core.Option;
+using YY.Admin.Core.Session;
 using DbType = SqlSugar.DbType;
 
 namespace YY.Admin.Core.SqlSugar
@@ -27,7 +28,6 @@ namespace YY.Admin.Core.SqlSugar
         // 是否正在处理种子数据
         private static bool _isHandlingSeedData = false;
         private readonly DbConnectionOptions _dbConnectionOptions;
-
         public SqlSugarDbContext(DbConnectionOptions dbConnectionOptions)
         {
             _dbConnectionOptions= dbConnectionOptions;
@@ -109,8 +109,7 @@ namespace YY.Admin.Core.SqlSugar
                 Debug.WriteLine(log);
                 //  Log.Warning(log);
             };
-            ///Todo:未实现获取登录用户信息
-            var isSuperAdmin = true;
+            var isSuperAdmin = AppSession.CurrentUser?.AccountType == AccountTypeEnum.SuperAdmin;
 
             // 配置假删除过滤器，如果当前用户是超级管理员并且允许忽略软删除过滤器则不会应用
             if (!isSuperAdmin || !superAdminIgnoreIDeletedFilter)
@@ -120,9 +119,9 @@ namespace YY.Admin.Core.SqlSugar
             if (isSuperAdmin) return;
 
             // 配置租户过滤器
-            var tenantId = string.Empty;
-            if (!string.IsNullOrWhiteSpace(tenantId))
-                db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
+            var tenantId = AppSession.CurrentUser?.TenantId??0;
+            if (tenantId>0)
+                db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == tenantId);
         }
         /// <summary>
         /// 配置连接属性

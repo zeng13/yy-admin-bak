@@ -309,6 +309,10 @@ public partial class SysUser : EntityBaseTenantOrg
     [SugarColumn(ColumnDescription = "电子签名", Length = 512)]
     [MaxLength(512)]
     public string? Signature { get; set; }
+    [SugarColumn(IsIgnore = true)]
+    public string? AccountTypeZh { get {
+            return this.AccountType.GetDescription();
+        } }
 
     /// <summary>
     /// 验证超级管理员类型，若账号类型为超级管理员则报错

@@ -71,17 +71,17 @@
                                 Width="32" 
                                 Height="32" 
                                 CornerRadius="16">
-                            <TextBlock Text="{Binding CurrentUser.Username, StringFormat={}{0:C1}, FallbackValue=A}" 
+                            <TextBlock Text="{Binding CurrentUser.RealName, StringFormat={}{0:C1}, FallbackValue=A}" 
                                        FontSize="14"
                                        Foreground="White"
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel Margin="8,0,0,0">
-                            <TextBlock Text="{Binding CurrentUser.Username, FallbackValue=管理员}"
+                            <TextBlock Text="{Binding CurrentUser.RealName, FallbackValue=管理员}"
                                        FontWeight="Bold"
                                        FontSize="14"/>
-                            <TextBlock Text="{Binding CurrentUser.Role, FallbackValue=Administrator}"
+                            <TextBlock Text="{Binding CurrentUser.AccountType, FallbackValue=Administrator}"
                                        FontSize="12"
                                        Foreground="#666"/>
                         </StackPanel>

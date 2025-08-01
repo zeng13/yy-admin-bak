@@ -35,6 +35,7 @@ namespace YY.Admin
         //注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            //后续调整为配置依赖注入（Prism Module）
             // 注册错误处理
             containerRegistry.RegisterSingleton<IErrorHandler, ErrorHandler>();
             containerRegistry.RegisterSingleton<GlobalExceptionHandler>();
