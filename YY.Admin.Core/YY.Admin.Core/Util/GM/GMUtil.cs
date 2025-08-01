@@ -43,6 +43,7 @@ namespace YY.Admin.Core.Util
         /// <returns></returns>
         public static string SM2Decrypt(string privateKey_string, string encryptedData_string)
         {
+            //return Encoding.Default.GetString(SM2Util.Decrypt(Hex.Decode(privateKey_string), Hex.Decode(encryptedData_string)));
             if (!encryptedData_string.StartsWith("04"))
                 encryptedData_string = "04" + encryptedData_string;
             BigInteger d = new(privateKey_string, 16);

@@ -23,7 +23,7 @@ namespace YY.Admin.Core.SqlSugar
 {
     public class SqlSugarDbContext : ISqlSugarDbContext
     {
-        public SqlSugarScope Db { get; }
+        public SqlSugarClient Db { get; }
         // 是否正在处理种子数据
         private static bool _isHandlingSeedData = false;
         private readonly DbConnectionOptions _dbConnectionOptions;
@@ -57,8 +57,8 @@ namespace YY.Admin.Core.SqlSugar
             {
                 CustomTypeProvider = new SqlSugarTypeProvider()
             };
-           Db = new SqlSugarScope(SetDbConfig(_dbConnectionOptions.ConnectionConfigs));
-           SetDbAop(Db, _dbConnectionOptions.EnableConsoleSql, _dbConnectionOptions.SuperAdminIgnoreIDeletedFilter);
+           Db = new SqlSugarClient(SetDbConfig(_dbConnectionOptions.ConnectionConfigs));
+           SetDbAop(Db, _dbConnectionOptions.ConnectionConfigs, _dbConnectionOptions.EnableConsoleSql, _dbConnectionOptions.SuperAdminIgnoreIDeletedFilter);
            InitDatabase(Db, _dbConnectionOptions.ConnectionConfigs);
         }
         /// <summary>
@@ -67,7 +67,7 @@ namespace YY.Admin.Core.SqlSugar
         /// <param name="db"></param>
         /// <param name="enableConsoleSql"></param>
         /// <param name="superAdminIgnoreIDeletedFilter"></param>
-        public static void SetDbAop( SqlSugarScope db, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter)
+        public static void SetDbAop(SqlSugarClient db, DbConnectionConfig config, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter)
         {
             // 设置超时时间
             db.Ado.CommandTimeOut = 30;
@@ -77,7 +77,8 @@ namespace YY.Admin.Core.SqlSugar
             {
                 db.Aop.OnLogExecuting = (sql, pars) =>
                 {
-                    var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetNativeSql(sql, pars)}\r\n";
+                   //var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetNativeSql(sql, pars)}\r\n";
+                    var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetSqlString(dbType:config.DbType, sql, pars)}\r\n";
                     var originColor = Console.ForegroundColor;
                     if (sql.StartsWith("SELECT", StringComparison.OrdinalIgnoreCase))
                         Console.ForegroundColor = ConsoleColor.Green;
@@ -92,7 +93,7 @@ namespace YY.Admin.Core.SqlSugar
             db.Aop.OnError = ex =>
             {
                 if (ex.Parametres == null) return;
-                var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetNativeSql(ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
+                var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetSqlString(config.DbType, ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
                 Debug.WriteLine(log);
                 // Log.Error(log, ex);
             };
@@ -108,7 +109,19 @@ namespace YY.Admin.Core.SqlSugar
                 Debug.WriteLine(log);
                 //  Log.Warning(log);
             };
-            
+            var isSuperAdmin = true;
+
+            // 配置假删除过滤器，如果当前用户是超级管理员并且允许忽略软删除过滤器则不会应用
+            if (!isSuperAdmin || !superAdminIgnoreIDeletedFilter)
+                db.QueryFilter.AddTableFilter<IDeletedFilter>(u => u.IsDelete == false);
+
+            // 超管排除其他过滤器
+            if (isSuperAdmin) return;
+
+            // 配置租户过滤器
+            var tenantId = string.Empty;
+            if (!string.IsNullOrWhiteSpace(tenantId))
+                db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == long.Parse(tenantId));
         }
         /// <summary>
         /// 配置连接属性
@@ -168,7 +181,7 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="db">SqlSugarScope 实例</param>
         /// <param name="config">数据库连接配置</param>
-        private static void InitDatabase(SqlSugarScope db, DbConnectionConfig config)
+        private static void InitDatabase(SqlSugarClient db, DbConnectionConfig config)
         {
             var dbProvider = db.GetConnectionScope(config.ConfigId);
 
@@ -199,7 +212,7 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="db">SqlSugarScope 实例</param>
         /// <param name="config">数据库连接配置</param>
-        private static void InitSeedData(SqlSugarScope db, DbConnectionConfig config)
+        private static void InitSeedData(SqlSugarClient db, DbConnectionConfig config)
         {
             var dbProvider = db.GetConnectionScope(config.ConfigId);
             _isHandlingSeedData = true;

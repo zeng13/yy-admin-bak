@@ -45,14 +45,14 @@ namespace YY.Admin.Application.Service
                 // 账号是否存在
                 var user = await _dbContext.Db.Queryable<SysUser>().Includes(u => u.SysOrg).ClearFilter()
                     .WhereIF(request.TenantId > 0, u => (u.AccountType == AccountTypeEnum.SuperAdmin || u.TenantId == (request.TenantId)))
-                    .WhereIF(!string.IsNullOrWhiteSpace(request.Username), u => u.Account.Equals(request.Username))
-                    .WhereIF(!string.IsNullOrWhiteSpace(request.Username), u => u.Phone.Equals(request.Username)).FirstAsync();
+                    .WhereIF(!string.IsNullOrWhiteSpace(request.Username), u => u.Account.Equals(request.Username) || u.Phone.Equals(request.Username))
+                    .FirstAsync();
                 if (user == null)
                 {
                     return new LoginOutput
                     {
                         Success = false,
-                        Message = "账号不存在"
+                        Message = "用户名或者密码不正确"
                     };
                 }
                 // 账号是否被冻结
@@ -96,8 +96,6 @@ namespace YY.Admin.Application.Service
         }
         public bool VerifyPassword(string password, string keyPasswordErrorTimes, int passwordErrorTimes, SysUser user)
         {
-            // 国密SM2解密（密码传输SM2加密后的）
-            password = CryptogramUtil.SM2Decrypt(password);
             if (CryptogramUtil.CryptoType == CryptogramEnum.MD5.ToString())
             {
                 if (user.Password.Equals(CryptogramUtil.Encrypt(password)))return true;

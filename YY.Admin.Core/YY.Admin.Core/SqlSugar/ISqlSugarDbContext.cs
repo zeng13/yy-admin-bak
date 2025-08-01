@@ -9,6 +9,6 @@ namespace YY.Admin.Core.SqlSugar
 {
     public interface ISqlSugarDbContext
     {
-        SqlSugarScope Db { get; }
+        SqlSugarClient Db { get; }
     }
 }
