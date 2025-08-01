@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using YY.Admin.Application.Service;
+using YY.Admin.Core;
 
 namespace YY.Admin.ViewModels
 {
@@ -61,7 +62,7 @@ namespace YY.Admin.ViewModels
                 StatisticCards.Add(new StatisticCard
                 {
                     Title = "活跃用户",
-                    Value = users.Count(u => u.IsActive).ToString(),
+                    Value = users.Count(u => u.Status== StatusEnum.Enable).ToString(),
                     Icon = "UserCheckOutlined",
                     Color = "#52c41a",
                     Trend = "+8%"

@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
 using YY.Admin.Application.Service;
+using YY.Admin.Core;
 using YY.Admin.Core.Models;
 using YY.Admin.Views;
 
@@ -27,7 +28,7 @@ namespace YY.Admin.ViewModels
     {
         private readonly ISysAuthService _authService;
         private readonly IRegionManager _regionManager;
-        private User? _currentUser;
+        private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
 
         public MainViewModel(ISysAuthService authService, IRegionManager regionManager)
@@ -53,7 +54,7 @@ namespace YY.Admin.ViewModels
 
         }
 
-        public User? CurrentUser
+        public SysUser? CurrentUser
         {
             get => _currentUser;
             set => SetProperty(ref _currentUser, value);
@@ -79,7 +80,7 @@ namespace YY.Admin.ViewModels
             systemMenu.Children.Add(new MenuItem { Name = "角色管理", Icon = "TeamOutlined", ViewName = "RoleManagementView" });
             MenuItems.Add(systemMenu);
         }
-        private void OnUserChanged(object? sender, User? user)
+        private void OnUserChanged(object? sender, SysUser? user)
         {
             CurrentUser = user;
         }

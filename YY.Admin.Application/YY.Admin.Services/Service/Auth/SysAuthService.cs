@@ -1,20 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿
 using System.Security.Cryptography;
-using System.Text;
-using System.Threading.Tasks;
-using YY.Admin.Core;
-using YY.Admin.Core.Models;
-using YY.Admin.Core.SqlSugar;
+
 
 namespace YY.Admin.Application.Service
 {
     public class SysAuthService : ISysAuthService
     {
-        private User? _currentUser;
-        public User? CurrentUser => _currentUser;
-        public event EventHandler<User?>? UserChanged;
+        private SysUser? _currentUser;
+        public SysUser? CurrentUser => _currentUser;
+        public event EventHandler<SysUser?>? UserChanged;
         private readonly ISqlSugarDbContext _dbContext;
         public SysAuthService(ISqlSugarDbContext dbContext) {
             _dbContext=dbContext;
@@ -23,22 +17,23 @@ namespace YY.Admin.Application.Service
         {
             try
             {
-                // 模拟异步登录验证
+                // 判断密码错误次数（缓存30分钟）
+                var keyPasswordErrorTimes = $"{CacheConst.KeyPasswordErrorTimes}{request.Username}";
 
                 var qweqwe=await _dbContext.Db.Queryable<SysUser>().ToListAsync();
                 // 这里你可以调用数据库验证
                 // 示例：简单的用户名密码验证
                 if (request.Username == "admin" && request.Password == "123456")
                 {
-                    _currentUser = new User
+                    _currentUser = new SysUser
                     {
                         Id = 1,
-                        Username = request.Username,
+                        RealName = request.Username,
                         Email = "admin@example.com",
-                        Role = "Administrator",
-                        CreatedAt = DateTime.Now.AddYears(-1),
-                        LastLoginAt = DateTime.Now,
-                        IsActive = true
+                        //Role = "Administrator",
+                        //CreatedAt = DateTime.Now.AddYears(-1),
+                        //LastLoginAt = DateTime.Now,
+                        //IsActive = true
                     };
 
                     UserChanged?.Invoke(this, _currentUser);

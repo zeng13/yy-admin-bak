@@ -16,4 +16,8 @@
     </None>
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Service\User\Dto\" />
+  </ItemGroup>
+
 </Project>
