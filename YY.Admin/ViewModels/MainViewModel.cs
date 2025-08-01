@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Windows.Threading;
 using YY.Admin.Application.Service;
 using YY.Admin.Core;
+using YY.Admin.Core.BusinessException;
 using YY.Admin.Views;
 
 namespace YY.Admin.ViewModels
@@ -91,7 +92,7 @@ namespace YY.Admin.ViewModels
                 catch (Exception ex)
                 {
                     Debug.WriteLine($"导航错误: {ex.Message}");
-                    Growl.Error($"无法打开 {menuItem.Name}: {ex.Message}");
+                    throw Oops.Oh($"无法打开 {menuItem.Name}: {ex.Message}");
                 }
             }
         }

@@ -4,6 +4,7 @@ using NewLife.Log;
 using System.Numerics;
 using System.Security.Cryptography;
 using YY.Admin.Application.Service.Config;
+using YY.Admin.Core.BusinessException;
 using YY.Admin.Core.Util;
 
 
@@ -36,6 +37,7 @@ namespace YY.Admin.Application.Service
                 var passwordMaxErrorTimes = await _sysConfigService.GetConfigValue<int>(ConfigConst.SysPasswordMaxErrorTimes);
                 if (passwordMaxErrorTimes < 1) passwordMaxErrorTimes = 10;
                 if (passwordErrorTimes > passwordMaxErrorTimes) {
+                 
                     return new LoginOutput
                     {
                         Success = false,

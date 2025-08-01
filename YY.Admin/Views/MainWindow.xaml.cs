@@ -8,6 +8,8 @@ using HandyControl.Controls;
 using Window = HandyControl.Controls.Window;
 using SqlSugar;
 using YY.Admin.Core;
+using YY.Admin.Core.BusinessException;
+using Org.BouncyCastle.Utilities.Encoders;
 namespace YY.Admin.Views
 {
     /// <summary>

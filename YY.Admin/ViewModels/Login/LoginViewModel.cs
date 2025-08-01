@@ -76,8 +76,8 @@ namespace YY.Admin.ViewModels.Login
 
                 if (response.Success)
                 {
-                    // 登录成功，打开主窗口
-                    var container = ContainerLocator.Current;
+                   // 登录成功，打开主窗口
+                   var container = ContainerLocator.Current;
                     var mainWindow = container.Resolve<MainWindow>();
                     System.Windows.Application.Current.MainWindow?.Hide();
                     System.Windows.Application.Current.MainWindow = mainWindow;

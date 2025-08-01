@@ -3,22 +3,14 @@ using System.Windows;
 using YY.Admin.ViewModels.Login;
 using YY.Admin.ViewModels;
 using YY.Admin.Views;
-using System.Windows.Controls;
 using YY.Admin.Core.SqlSugar;
 using YY.Admin.Application.Service;
-using YY.Admin.Core;
 using Microsoft.Extensions.Configuration;
 using System.IO;
-using NewLife.Caching;
-using SqlSugar;
-using Microsoft.Extensions.Options;
-using YY.Admin.Core.Option;
-using Prism.Ioc;
-using Microsoft.Identity.Client;
-using System.Configuration;
-using NewLife.Caching.Services;
 using YY.Admin.Setup;
 using YY.Admin.Application.Service.Config;
+using YY.Admin.EventBus;
+using YY.Admin.Filter;
 namespace YY.Admin
 {
     /// <summary>
@@ -43,6 +35,13 @@ namespace YY.Admin
         //注册
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
+            // 注册错误处理
+            containerRegistry.RegisterSingleton<IErrorHandler, ErrorHandler>();
+            containerRegistry.RegisterSingleton<GlobalExceptionHandler>();
+
+            // 注册事件聚合器（Prism自带）
+            containerRegistry.RegisterSingleton<IEventAggregator, EventAggregator>();
+
             //项目配置选项
             containerRegistry.AddProjectOptions(_configuration);
             // 注册缓存服务
@@ -54,6 +53,8 @@ namespace YY.Admin
             containerRegistry.RegisterSingleton<ISysAuthService, SysAuthService>();
             containerRegistry.RegisterSingleton<ISysUserService, SysUserService>();
             containerRegistry.RegisterSingleton<ISysConfigService, SysConfigService>();
+
+
 
             // 注册所有需要导航的视图
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
@@ -69,7 +70,13 @@ namespace YY.Admin
             containerRegistry.RegisterForNavigation<LoginWindow, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MainWindow, MainViewModel>();
         }
-      
+        protected override void OnInitialized()
+        {
+            base.OnInitialized();
+
+            // 初始化全局异常处理（通过解析触发构造函数注册）
+            Container.Resolve<GlobalExceptionHandler>();
+        }
 
     }
 

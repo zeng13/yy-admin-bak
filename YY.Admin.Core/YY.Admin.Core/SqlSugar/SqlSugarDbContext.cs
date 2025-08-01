@@ -109,6 +109,7 @@ namespace YY.Admin.Core.SqlSugar
                 Debug.WriteLine(log);
                 //  Log.Warning(log);
             };
+            ///Todo:未实现获取登录用户信息
             var isSuperAdmin = true;
 
             // 配置假删除过滤器，如果当前用户是超级管理员并且允许忽略软删除过滤器则不会应用
