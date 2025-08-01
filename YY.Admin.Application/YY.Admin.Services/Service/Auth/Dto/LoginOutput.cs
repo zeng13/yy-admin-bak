@@ -2,7 +2,7 @@
 
 namespace YY.Admin.Application.Service
 {
-    public class LoginResponse
+    public class LoginOutput
     {
         public bool Success { get; set; }
         public string Message { get; set; } = string.Empty;

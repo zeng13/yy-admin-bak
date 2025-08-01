@@ -18,6 +18,7 @@ using Microsoft.Identity.Client;
 using System.Configuration;
 using NewLife.Caching.Services;
 using YY.Admin.Setup;
+using YY.Admin.Application.Service.Config;
 namespace YY.Admin
 {
     /// <summary>
@@ -52,6 +53,7 @@ namespace YY.Admin
             // 服务注册
             containerRegistry.RegisterSingleton<ISysAuthService, SysAuthService>();
             containerRegistry.RegisterSingleton<ISysUserService, SysUserService>();
+            containerRegistry.RegisterSingleton<ISysConfigService, SysConfigService>();
 
             // 注册所有需要导航的视图
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");

@@ -16,7 +16,6 @@ using System.Threading.Tasks;
 using Yitter.IdGenerator;
 using YY.Admin.Core.Const;
 using YY.Admin.Core.Extension;
-using YY.Admin.Core.Models;
 using YY.Admin.Core.Option;
 using DbType = SqlSugar.DbType;
 
@@ -68,7 +67,7 @@ namespace YY.Admin.Core.SqlSugar
         /// <param name="db"></param>
         /// <param name="enableConsoleSql"></param>
         /// <param name="superAdminIgnoreIDeletedFilter"></param>
-        public static void SetDbAop(SqlSugarScope db, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter)
+        public static void SetDbAop( SqlSugarScope db, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter)
         {
             // 设置超时时间
             db.Ado.CommandTimeOut = 30;
@@ -86,7 +85,7 @@ namespace YY.Admin.Core.SqlSugar
                         Console.ForegroundColor = ConsoleColor.Yellow;
                     if (sql.StartsWith("DELETE", StringComparison.OrdinalIgnoreCase))
                         Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine(log);
+                    Debug.WriteLine(log);
                     Console.ForegroundColor = originColor;
                 };
             }
@@ -94,7 +93,8 @@ namespace YY.Admin.Core.SqlSugar
             {
                 if (ex.Parametres == null) return;
                 var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetNativeSql(ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
-               // Log.Error(log, ex);
+                Debug.WriteLine(log);
+                // Log.Error(log, ex);
             };
             db.Aop.OnLogExecuted = (sql, pars) =>
             {
@@ -105,7 +105,8 @@ namespace YY.Admin.Core.SqlSugar
                 var fileLine = db.Ado.SqlStackTrace.FirstLine; // 行号
                 var firstMethodName = db.Ado.SqlStackTrace.FirstMethodName; // 方法名
                 var log = $"【{DateTime.Now}——超时SQL】\r\n【所在文件名】：{fileName}\r\n【代码行数】：{fileLine}\r\n【方法名】：{firstMethodName}\r\n" + $"【SQL语句】：{UtilMethods.GetNativeSql(sql, pars)}";
-              //  Log.Warning(log);
+                Debug.WriteLine(log);
+                //  Log.Warning(log);
             };
             
         }

@@ -17,7 +17,7 @@ namespace YY.Admin.Core.Util
         public static readonly string SM4_iv = "595298c7c6fd271f0402f804c33d3f66";
 
         /// <summary>
-        /// 加密
+        /// Md5加密
         /// </summary>
         /// <param name="plainText"></param>
         /// <returns></returns>

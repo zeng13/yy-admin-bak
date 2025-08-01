@@ -1,16 +1,4 @@
-﻿using Prism.Commands;
-using Prism.Mvvm;
-using System;
-using System.Security;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Input;
-using HandyControl.Controls;
-using HandyControl.Data;
-using HandyControl.Tools;
-using YY.Admin.Views;
-using YY.Admin.Core.Models;
+﻿using YY.Admin.Views;
 using YY.Admin.Application.Service;
 
 namespace YY.Admin.ViewModels.Login
@@ -77,7 +65,7 @@ namespace YY.Admin.ViewModels.Login
 
             try
             {
-                var request = new LoginRequest
+                var request = new LoginInput
                 {
                     Username = Username,
                     Password = Password,
