@@ -1,4 +1,4 @@
-# YY-Admin WPF 后端通用框架
+# YY-Admin WPF 后端通用框架（持续维护中，后续会完整实现RBAC权限管理）
 ## 🍎效果截图
 <table>
     <tr>
