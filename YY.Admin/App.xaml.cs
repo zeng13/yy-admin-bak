@@ -51,25 +51,10 @@ namespace YY.Admin
             containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
 
             // 服务注册
-            containerRegistry.RegisterSingleton<ISysAuthService, SysAuthService>();
-            containerRegistry.RegisterSingleton<ISysUserService, SysUserService>();
-            containerRegistry.RegisterSingleton<ISysConfigService, SysConfigService>();
-
-
+            containerRegistry.AddService();
 
             // 注册所有需要导航的视图
-            containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
-            containerRegistry.RegisterForNavigation<UserManagementView>("UserManagementView");
-            //containerRegistry.RegisterForNavigation<RoleManagementView>("RoleManagementView");
-            //containerRegistry.RegisterForNavigation<PermissionManagementView>("PermissionManagementView");
-            //containerRegistry.RegisterForNavigation<OrderManagementView>("OrderManagementView");
-            //containerRegistry.RegisterForNavigation<ProductManagementView>("ProductManagementView");
-            //containerRegistry.RegisterForNavigation<ReportView>("ReportView");
-            //containerRegistry.RegisterForNavigation<MonitorView>("MonitorView");
-
-            // 窗口注册
-            containerRegistry.RegisterForNavigation<LoginWindow, LoginViewModel>();
-            containerRegistry.RegisterForNavigation<MainWindow, MainViewModel>();
+            containerRegistry.AddNavigation();
         }
         protected override void OnInitialized()
         {
