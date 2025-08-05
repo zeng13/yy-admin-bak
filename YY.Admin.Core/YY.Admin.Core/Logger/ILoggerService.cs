@@ -4,10 +4,10 @@ namespace YY.Admin.Core
 {
     public interface ILoggerService
     {
-        void LogInformation(string message);
-        void LogWarning(string message);
-        void LogError(string message, Exception? ex = null);
-        void LogDebug(string message);
-        void LogPerformance(string operationName, TimeSpan duration);
+        void Information(string message);
+        void Warning(string message);
+        void Error(string message, Exception? ex = null);
+        void Debug(string message);
+        void Performance(string operationName, TimeSpan duration);
     }
 }

@@ -25,12 +25,12 @@ namespace YY.Admin.Core
                 .CreateLogger();
         }
 
-        public void LogInformation(string message) => _logger.Information(message);
-        public void LogWarning(string message) => _logger.Warning(message);
-        public void LogError(string message, Exception? ex = null) => _logger.Error(ex, message);
-        public void LogDebug(string message) => _logger.Debug(message);
+        public void Information(string message) => _logger.Information(message);
+        public void Warning(string message) => _logger.Warning(message);
+        public void Error(string message, Exception? ex = null) => _logger.Error(ex, message);
+        public void Debug(string message) => _logger.Debug(message);
 
-        public void LogPerformance(string operationName, TimeSpan duration)
+        public void Performance(string operationName, TimeSpan duration)
         {
             _logger.Information("Performance: {Operation} completed in {Duration}ms",
                 operationName, duration.TotalMilliseconds);

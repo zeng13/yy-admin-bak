@@ -11,6 +11,7 @@ using YY.Admin.Setup;
 using YY.Admin.Application.Service.Config;
 using YY.Admin.EventBus;
 using YY.Admin.Filter;
+using YY.Admin.Core;
 namespace YY.Admin
 {
     /// <summary>
@@ -19,6 +20,7 @@ namespace YY.Admin
     public partial class App : PrismApplication
     {
         private IConfiguration _configuration;
+        private ILoggerService _logger;
         protected override Window CreateShell()
         {
             return Container.Resolve<LoginWindow>();
@@ -59,11 +61,17 @@ namespace YY.Admin
         protected override void OnInitialized()
         {
             base.OnInitialized();
-
+            // 获取日志服务
+            _logger = Container.Resolve<ILoggerService>();
             // 初始化全局异常处理（通过解析触发构造函数注册）
             Container.Resolve<GlobalExceptionHandler>();
+            _logger.LogInformation("应用程序启动");
         }
-
+        protected override void OnExit(ExitEventArgs e)
+        {
+            _logger.LogInformation("应用程序退出");
+            base.OnExit(e);
+        }
     }
 
 }
