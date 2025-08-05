@@ -1,5 +1,8 @@
 ﻿using YY.Admin.Views;
 using YY.Admin.Application.Service;
+using static YY.Admin.Core.SysUserEvents;
+using YY.Admin.Core;
+using YY.Admin.EventBus;
 
 namespace YY.Admin.ViewModels.Login
 {
@@ -12,8 +15,13 @@ namespace YY.Admin.ViewModels.Login
         private string _password = "123456";
         private bool _rememberMe;
         private string _loginMessage = string.Empty;
-
-        public LoginViewModel(ISysAuthService authService, IRegionManager regionManager)
+        private readonly ILoggerService _logger;
+        private readonly SysUserEventSubscriber _userEvent;
+        public LoginViewModel(
+            ISysAuthService authService,
+            IRegionManager regionManager,
+            ILoggerService logger,
+            SysUserEventSubscriber subscriber)
         {
             _authService = authService;
             _regionManager = regionManager;
@@ -23,6 +31,9 @@ namespace YY.Admin.ViewModels.Login
                 .ObservesProperty(() => Username)
                 .ObservesProperty(() => Password)
                 .ObservesProperty(() => IsLoading);
+            _logger = logger;
+            _userEvent= subscriber;
+            _userEvent.SubscribeEvents();
         }
 
         public string Username

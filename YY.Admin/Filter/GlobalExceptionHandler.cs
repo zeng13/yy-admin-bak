@@ -1,14 +1,5 @@
-﻿using DryIoc;
-using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows.Threading;
+﻿using System.Windows.Threading;
 using YY.Admin.Core;
-using YY.Admin.Core.BusinessException;
 using YY.Admin.EventBus;
 
 namespace YY.Admin.Filter
@@ -32,7 +23,7 @@ namespace YY.Admin.Filter
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             _errorHandler.HandleError(e.Exception);
-            _logger.LogError("未处理的异常", e.Exception);
+            _logger.Error("未处理的异常", e.Exception);
             e.Handled = true; // 标记为已处理
         }
 
@@ -41,14 +32,14 @@ namespace YY.Admin.Filter
             if (e.ExceptionObject is Exception ex)
             {
                 _errorHandler.HandleError(ex);
-                _logger.LogError("UI线程未处理异常", ex);
+                _logger.Error("UI线程未处理异常", ex);
             }
         }
 
         private void OnUnobservedTaskException(object sender, UnobservedTaskExceptionEventArgs e)
         {
             _errorHandler.HandleError(e.Exception);
-            _logger.LogError("未观察到的任务异常", e.Exception);
+            _logger.Error("未观察到的任务异常", e.Exception);
             e.SetObserved(); // 标记为已观察
         }
     }

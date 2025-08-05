@@ -6,6 +6,7 @@ using YY.Admin.Application.Service;
 using YY.Admin.Core;
 using YY.Admin.Core.BusinessException;
 using YY.Admin.Views;
+using static YY.Admin.Core.SysUserEvents;
 
 namespace YY.Admin.ViewModels
 {
@@ -24,8 +25,12 @@ namespace YY.Admin.ViewModels
         private readonly IRegionManager _regionManager;
         private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
+        private readonly ILoggerService _logger;
 
-        public MainViewModel(ISysAuthService authService, IRegionManager regionManager)
+        public MainViewModel(
+            ISysAuthService authService, 
+            IRegionManager regionManager,
+            ILoggerService logger)
         {
             _authService = authService;
             _regionManager = regionManager;
@@ -45,7 +50,7 @@ namespace YY.Admin.ViewModels
                 // 确保视图已加载后再导航
                 _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
             }), DispatcherPriority.ContextIdle);
-
+            _logger = logger;
         }
 
         public SysUser? CurrentUser
@@ -107,5 +112,7 @@ namespace YY.Admin.ViewModels
             System.Windows.Application.Current.MainWindow = loginWindow;
             loginWindow.Show();
         }
+
+
     }
 }
