@@ -313,7 +313,22 @@ public partial class SysUser : EntityBaseTenantOrg
     public string? AccountTypeZh { get {
             return this.AccountType.GetDescription();
         } }
-
+    [SugarColumn(IsIgnore = true)]
+    public bool IsSuperAdmin
+    {
+        get
+        {
+            return this.AccountType== AccountTypeEnum.SuperAdmin;
+        }
+    }
+    [SugarColumn(IsIgnore = true)]
+    public bool IsSysAdmin
+    {
+        get
+        {
+            return this.AccountType == AccountTypeEnum.SysAdmin;
+        }
+    }
     /// <summary>
     /// 验证超级管理员类型，若账号类型为超级管理员则报错
     /// </summary>

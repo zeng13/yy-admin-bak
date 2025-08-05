@@ -261,7 +261,7 @@ namespace YY.Admin.Core.SqlSugar
                 {
                     // 处理部分类型加载失败的情况
                     var loadedTypes = ex.Types.Where(t => t != null);
-                    allTypes.AddRange(loadedTypes);
+                    allTypes.AddRange(loadedTypes!);
                 }
                 catch
                 {
@@ -311,18 +311,18 @@ namespace YY.Admin.Core.SqlSugar
 
             // 过滤种子数据类型
             var seedTypes = allTypes
-                .Where(u => u.IsClass && !u.IsAbstract && !u.IsInterface)
-                .Where(u => u.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>)))
+                .Where(u => u!.IsClass && !u.IsAbstract && !u.IsInterface)
+                .Where(u => u!.HasImplementedRawGeneric(typeof(ISqlSugarEntitySeedData<>)))
                 .WhereIF(config.SeedSettings.EnableIncreSeed,
-                        u => u.IsDefined(typeof(IncreSeedAttribute), false))
+                        u => u!.IsDefined(typeof(IncreSeedAttribute), false))
                 .OrderBy(u =>
                 {
-                    var seedAttrs = u.GetCustomAttributes(typeof(SeedDataAttribute), false);
+                    var seedAttrs = u!.GetCustomAttributes(typeof(SeedDataAttribute), false);
                     return seedAttrs.Length > 0 ? ((SeedDataAttribute)seedAttrs[0]).Order : 0;
                 })
                 .ToList();
 
-            return seedTypes;
+            return seedTypes!;
         }
         /// <summary>
         /// 判断实体是否属于当前配置
@@ -446,7 +446,7 @@ namespace YY.Admin.Core.SqlSugar
         {
             var instance = Activator.CreateInstance(seedType);
             var hasDataMethod = seedType.GetMethod("HasData");
-            return ((IEnumerable)hasDataMethod?.Invoke(instance, null))?.Cast<object>();
+            return ((IEnumerable)hasDataMethod?.Invoke(instance, null)!)?.Cast<object>()!;
         }
         /// <summary>
         /// 插入或更新种子数据

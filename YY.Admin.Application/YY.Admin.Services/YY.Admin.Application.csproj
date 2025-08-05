@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <Folder Include="Service\Config\Dto\" />
+    <Folder Include="Service\Role\Dto\" />
     <Folder Include="Service\User\Dto\" />
   </ItemGroup>
 

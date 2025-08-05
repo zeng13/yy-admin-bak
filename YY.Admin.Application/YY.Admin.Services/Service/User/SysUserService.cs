@@ -1,7 +1,7 @@
 ﻿
 namespace YY.Admin.Application.Service
 {
-    public class SysUserService : ISysUserService
+    public class SysUserService : ISysUserService, ISingletonDependency
     {
         // 模拟数据，实际使用时连接数据库
         private readonly List<SysUser> _users = new()

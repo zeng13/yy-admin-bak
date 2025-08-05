@@ -9,11 +9,11 @@ namespace YY.Admin.Core.Session
     // 创建静态会话类
     public static class AppSession
     {
-        private static readonly AsyncLocal<SysUser?> _currentUser = new AsyncLocal<SysUser?>();
+        private static readonly AsyncLocal<SysUser> _currentUser = new AsyncLocal<SysUser>();
 
-        public static SysUser? CurrentUser
+        public static SysUser CurrentUser
         {
-            get => _currentUser.Value;
+            get => _currentUser.Value!;
             set => _currentUser.Value = value;
         }
     }

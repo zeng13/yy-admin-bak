@@ -26,11 +26,13 @@ namespace YY.Admin.ViewModels
         private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
         private readonly ILoggerService _logger;
+        private readonly ISysMenuService _sysMenuService;
 
         public MainViewModel(
             ISysAuthService authService, 
             IRegionManager regionManager,
-            ILoggerService logger)
+            ILoggerService logger,
+            ISysMenuService sysMenuService)
         {
             _authService = authService;
             _regionManager = regionManager;
@@ -40,7 +42,7 @@ namespace YY.Admin.ViewModels
             _authService.UserChanged += OnUserChanged;
 
             InitializeMenuItems();
-
+            //await InitializeMenuItemsAsync();
             LogoutCommand = new DelegateCommand(async () => await LogoutAsync());
             NavigateCommand = new DelegateCommand<MenuItem>(Navigate);
             // 默认导航到仪表盘
@@ -51,6 +53,7 @@ namespace YY.Admin.ViewModels
                 _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
             }), DispatcherPriority.ContextIdle);
             _logger = logger;
+            _sysMenuService = sysMenuService;
         }
 
         public SysUser? CurrentUser
@@ -69,9 +72,10 @@ namespace YY.Admin.ViewModels
 
         public DelegateCommand LogoutCommand { get; }
         public DelegateCommand<MenuItem> NavigateCommand { get; }
-
         private void InitializeMenuItems()
         {
+           // var aweq = await _sysMenuService.GetLoginMenuTree();
+
             MenuItems.Add(new MenuItem { Name = "仪表盘", Icon = "DashboardOutlined", ViewName = nameof(DashboardView) });
 
             var systemMenu = new MenuItem { Name = "系统管理", Icon = "HomeIcon" };

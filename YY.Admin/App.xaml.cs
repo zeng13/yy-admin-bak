@@ -13,6 +13,7 @@ using YY.Admin.EventBus;
 using YY.Admin.Filter;
 using YY.Admin.Core;
 using YY.Admin.Module;
+using Mapster;
 namespace YY.Admin
 {
     /// <summary>
@@ -33,6 +34,10 @@ namespace YY.Admin
                 .SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile("./Configuration/appsettings.json", optional: false, reloadOnChange: true)
                 .Build();
+            // 全局配置
+            TypeAdapterConfig.GlobalSettings.Default
+                .IgnoreNullValues(true)
+                .NameMatchingStrategy(NameMatchingStrategy.IgnoreCase);
             base.OnStartup(e);
         }
         //注册

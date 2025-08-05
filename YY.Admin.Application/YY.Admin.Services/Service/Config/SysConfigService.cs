@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace YY.Admin.Application.Service.Config
 {
-    public class SysConfigService : ISysConfigService
+    public class SysConfigService : ISysConfigService, ISingletonDependency
     {
         private readonly ISysCacheService _sysCacheService;
         private readonly ISqlSugarDbContext _dbContext;

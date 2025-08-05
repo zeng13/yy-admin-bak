@@ -53,7 +53,7 @@ public static class CacheExtensions
         };
 
         // 初始化Redis
-        redis.Init(options.Redis.Configuration);
+        redis.Init(options.Redis.Configuration!);
 
         // 设置前缀
         if (!string.IsNullOrEmpty(options.Redis.Prefix))

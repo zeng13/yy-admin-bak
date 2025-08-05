@@ -8,7 +8,7 @@ using YY.Admin.Core.Util;
 
 namespace YY.Admin.Application.Service
 {
-    public class SysAuthService : ISysAuthService
+    public class SysAuthService : ISysAuthService, ISingletonDependency
     {
         private SysUser? _currentUser;
         public SysUser? CurrentUser => _currentUser;
