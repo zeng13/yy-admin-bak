@@ -60,5 +60,8 @@ YY-Admin
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
 
+### 入门启动
+YY.Admin.Application/Configuration/appsettings.json（初始化都设置为true）
+
 ## 参与贡献
 欢迎贡献代码，共同打造更好的 WPF 管理框架！
