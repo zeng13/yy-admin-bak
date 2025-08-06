@@ -86,21 +86,7 @@ namespace YY.Admin.Application.Service
         /// </summary>
         public virtual string UpdateUserName { get; set; }
 
-        /// <summary>
-        /// 菜单Meta
-        /// </summary>
-        public SysMenuMeta Meta { get; set; }
-
-        /// <summary>
-        /// 菜单子项
-        /// </summary>
-        public List<MenuOutput> Children { get; set; }
-    }
-    /// <summary>
-    /// 菜单Meta配置
-    /// </summary>
-    public class SysMenuMeta
-    {
+        #region 菜单Meta
         /// <summary>
         /// 标题
         /// </summary>
@@ -135,5 +121,10 @@ namespace YY.Admin.Application.Service
         /// 是否固定
         /// </summary>
         public bool IsAffix { get; set; }
+        #endregion
+        /// <summary>
+        /// 菜单子项
+        /// </summary>
+        public List<MenuOutput> Children { get; set; }
     }
 }

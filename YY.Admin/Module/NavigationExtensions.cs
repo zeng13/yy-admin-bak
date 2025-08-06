@@ -17,6 +17,8 @@ namespace YY.Admin
         /// </summary>
         public static void AddNavigation(this IContainerRegistry containerRegistry)
         {
+            // 注册404视图
+            containerRegistry.RegisterForNavigation<NotFoundView>("NotFoundView");
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
             containerRegistry.RegisterForNavigation<UserManagementView>("UserManagementView");
             //containerRegistry.RegisterForNavigation<RoleManagementView>("RoleManagementView");

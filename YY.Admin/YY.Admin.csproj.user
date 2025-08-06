@@ -8,6 +8,9 @@
     <Compile Update="Views\LoginWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Views\NotFoundView.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\UserManagementView.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
