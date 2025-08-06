@@ -59,8 +59,8 @@ YY-Admin
 │   ├── MainViewModel.cs   # 主窗口逻辑
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
-### 技术栈
-## 入门启动
+
+##启动
 YY.Admin.Application/Configuration/appsettings.json（初始化都设置为true）
 
 ## 参与贡献
