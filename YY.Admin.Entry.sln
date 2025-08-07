@@ -6,7 +6,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YY.Admin", "YY.Admin\YY.Adm
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YY.Admin.Core", "YY.Admin.Core\YY.Admin.Core\YY.Admin.Core.csproj", "{8120D531-E5DB-40A8-BA81-3BE3DBF843D1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YY.Admin.Application", "YY.Admin.Application\YY.Admin.Services\YY.Admin.Application.csproj", "{6E8A24F4-9378-4CD8-BE4E-ABFEFB4DA9F4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "YY.Admin.Services", "YY.Admin.Application\YY.Admin.Services\YY.Admin.Services.csproj", "{6E8A24F4-9378-4CD8-BE4E-ABFEFB4DA9F4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -4,8 +4,8 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using YY.Admin.Application.Service;
 using YY.Admin.Core;
+using YY.Admin.Services.Service.User;
 
 namespace YY.Admin.ViewModels
 {

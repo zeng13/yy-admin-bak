@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace YY.Admin.Application.Service.User
+namespace YY.Admin.Services.Service.User
 {
     public interface ISysUserRoleService
     {

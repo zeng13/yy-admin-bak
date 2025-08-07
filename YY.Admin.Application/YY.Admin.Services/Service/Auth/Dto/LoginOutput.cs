@@ -1,6 +1,4 @@
-﻿
-
-namespace YY.Admin.Application.Service
+﻿namespace YY.Admin.Services
 {
     public class LoginOutput
     {

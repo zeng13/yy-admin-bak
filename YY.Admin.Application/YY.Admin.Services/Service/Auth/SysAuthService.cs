@@ -1,12 +1,8 @@
 ﻿using System.Security.Cryptography;
-using YY.Admin.Application.Service.Config;
-using YY.Admin.Core.BusinessException;
 using YY.Admin.Core.Session;
 using YY.Admin.Core.Util;
-
-
-
-namespace YY.Admin.Application.Service
+using YY.Admin.Services.Service.Config;
+namespace YY.Admin.Services.Service.Auth
 {
     public class SysAuthService : ISysAuthService, ISingletonDependency
     {
@@ -46,7 +42,7 @@ namespace YY.Admin.Application.Service
                 }
                 // 账号是否存在
                 var user = await _dbContext.Db.Queryable<SysUser>().Includes(u => u.SysOrg).ClearFilter()
-                    .WhereIF(request.TenantId > 0, u => (u.AccountType == AccountTypeEnum.SuperAdmin || u.TenantId == (request.TenantId)))
+                    .WhereIF(request.TenantId > 0, u => u.AccountType == AccountTypeEnum.SuperAdmin || u.TenantId == request.TenantId)
                     .WhereIF(!string.IsNullOrWhiteSpace(request.Username), u => u.Account.Equals(request.Username) || u.Phone.Equals(request.Username))
                     .FirstAsync();
                 if (user == null)

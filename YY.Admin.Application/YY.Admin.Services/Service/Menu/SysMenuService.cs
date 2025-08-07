@@ -5,11 +5,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using YY.Admin.Application.Service.Role;
-using YY.Admin.Application.Service.User;
 using YY.Admin.Core.Session;
+using YY.Admin.Services.Service.Role;
+using YY.Admin.Services.Service.User;
 
-namespace YY.Admin.Application.Service
+namespace YY.Admin.Services.Service.Menu
 {
     public class SysMenuService : ISysMenuService, ISingletonDependency
     {

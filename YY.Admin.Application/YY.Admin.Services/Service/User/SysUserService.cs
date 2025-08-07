@@ -1,5 +1,4 @@
-﻿
-namespace YY.Admin.Application.Service
+﻿namespace YY.Admin.Services.Service.User
 {
     public class SysUserService : ISysUserService, ISingletonDependency
     {

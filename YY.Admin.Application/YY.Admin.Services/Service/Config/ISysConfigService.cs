@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace YY.Admin.Application.Service.Config
+namespace YY.Admin.Services.Service.Config
 {
     public interface ISysConfigService
     {

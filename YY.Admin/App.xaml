@@ -12,6 +12,10 @@
                 <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/Theme.xaml"/>
                 <ResourceDictionary Source="/Styles/Icons.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+            <!-- 注册AntDesignIcon字体 https://www.iconfont.cn/collections/detail?spm=a313x.collections_index.i1.d9df05512.2f7f3a81ioi9Qw&cid=9402 -->
+            <FontFamily x:Key="AntDesignIcon">
+                Pack://application:,,,/YY.Admin;component/Resources/Icon/#iconfont
+            </FontFamily>
         </ResourceDictionary>
     </Application.Resources>
 </prism:PrismApplication>

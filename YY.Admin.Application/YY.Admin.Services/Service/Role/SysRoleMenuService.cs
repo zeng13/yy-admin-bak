@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace YY.Admin.Application.Service.Role
+namespace YY.Admin.Services.Service.Role
 {
     public class SysRoleMenuService : ISysRoleMenuService, ISingletonDependency
     {

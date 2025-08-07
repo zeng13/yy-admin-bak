@@ -1,4 +1,4 @@
-﻿namespace YY.Admin.Application.Service
+﻿namespace YY.Admin.Services.Service.User
 {
     public interface ISysUserService
     {

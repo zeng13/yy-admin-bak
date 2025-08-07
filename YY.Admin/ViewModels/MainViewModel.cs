@@ -1,16 +1,18 @@
 ﻿using HandyControl.Controls;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using YY.Admin.Application.Service;
 using YY.Admin.Core;
 using YY.Admin.Core.BusinessException;
 using YY.Admin.Core.Session;
+using YY.Admin.Services;
+using YY.Admin.Services.Service.Auth;
+using YY.Admin.Services.Service.Menu;
 using YY.Admin.Views;
-using static YY.Admin.Core.SysUserEvents;
 
 namespace YY.Admin.ViewModels
 {
@@ -142,7 +144,7 @@ namespace YY.Admin.ViewModels
             void ConvertMenu(MenuOutput source, MenuItem target)
             {
                 target.Name = source?.Title ?? source.Name;
-                target.Icon = source?.Icon ?? "DefaultIcon"; // 默认图标
+                target.Icon = ConvertHtmlEntityToUnicode(source?.Icon ?? "&#xe810;");
                 target.ViewName = source!.Path; // 根据组件路径获取视图名称
 
                 // 添加子菜单（如果有）
@@ -325,6 +327,21 @@ namespace YY.Admin.ViewModels
             var loginWindow = new LoginWindow();
             System.Windows.Application.Current.MainWindow = loginWindow;
             loginWindow.Show();
+        }
+        private string ConvertHtmlEntityToUnicode(string htmlEntity)
+        {
+            if (string.IsNullOrEmpty(htmlEntity))
+                return "\ue7c6"; // 默认图标
+
+            if (htmlEntity.StartsWith("&#x") && htmlEntity.EndsWith(";"))
+            {
+                string hexCode = htmlEntity.Substring(3, htmlEntity.Length - 4);
+                if (int.TryParse(hexCode, NumberStyles.HexNumber, null, out int unicodeValue))
+                {
+                    return char.ConvertFromUtf32(unicodeValue);
+                }
+            }
+            return htmlEntity;
         }
     }
 }

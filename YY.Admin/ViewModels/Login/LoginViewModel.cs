@@ -1,8 +1,8 @@
 ﻿using YY.Admin.Views;
-using YY.Admin.Application.Service;
-using static YY.Admin.Core.SysUserEvents;
 using YY.Admin.Core;
 using YY.Admin.EventBus;
+using YY.Admin.Services.Service.Auth;
+using YY.Admin.Services;
 
 namespace YY.Admin.ViewModels.Login
 {

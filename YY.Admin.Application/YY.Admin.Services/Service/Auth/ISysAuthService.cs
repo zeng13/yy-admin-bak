@@ -1,6 +1,5 @@
 ﻿
-
-namespace YY.Admin.Application.Service
+namespace YY.Admin.Services.Service.Auth
 {
     public interface ISysAuthService
     {

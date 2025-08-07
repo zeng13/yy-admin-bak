@@ -1,7 +1,4 @@
-﻿
-
-namespace YY.Admin.Application.Service
-{
+﻿namespace YY.Admin.Services;
     public class LoginInput
     {
         public string Username { get; set; } = string.Empty;
@@ -9,4 +6,4 @@ namespace YY.Admin.Application.Service
         public long TenantId { get; set; }
         public bool RememberMe { get; set; }
     }
-}
+

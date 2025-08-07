@@ -1,7 +1,6 @@
-﻿using YY.Admin.Application.Service.Config;
-using YY.Admin.Application.Service;
-using YY.Admin.Core;
+﻿using YY.Admin.Core;
 using System.Reflection;
+using YY.Admin.Services.Service.Auth;
 
 namespace YY.Admin
 {
