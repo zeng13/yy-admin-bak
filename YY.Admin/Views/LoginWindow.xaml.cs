@@ -2,7 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using YY.Admin.ViewModels.Login;
+using YY.Admin.ViewModels;
 using PasswordBox = System.Windows.Controls.PasswordBox;
 using Window = HandyControl.Controls.Window;
 namespace YY.Admin.Views

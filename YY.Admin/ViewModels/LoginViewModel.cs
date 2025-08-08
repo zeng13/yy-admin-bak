@@ -4,7 +4,7 @@ using YY.Admin.EventBus;
 using YY.Admin.Services.Service.Auth;
 using YY.Admin.Services;
 
-namespace YY.Admin.ViewModels.Login
+namespace YY.Admin.ViewModels
 {
     // ViewModels/LoginViewModel.cs
     public class LoginViewModel : BaseViewModel

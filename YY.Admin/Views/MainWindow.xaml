@@ -1,9 +1,9 @@
 ﻿<hc:Window x:Class="YY.Admin.Views.MainWindow"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
            xmlns:hc="https://handyorg.github.io/handycontrol"
            xmlns:prism="http://prismlibrary.com/"
-           xmlns:converters="clr-namespace:YY.Admin.Converters" 
+
            prism:ViewModelLocator.AutoWireViewModel="True"
            xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
            Title="{Binding Title}"
@@ -12,7 +12,16 @@
            WindowStartupLocation="CenterScreen"
            WindowState="Maximized">
     <hc:Window.Resources>
-        <!-- 添加新的转换器 -->
+        <!-- 添加主题设置面板的样式 -->
+        <Style x:Key="ThemeSettingsPanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#20000000"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </hc:Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -27,7 +36,7 @@
         <!-- 顶部导航栏 -->
         <Border Grid.Row="0" 
                 Grid.ColumnSpan="2" 
-                Background="White"
+                Background="{Binding HeaderBackground}"
                 Effect="{StaticResource EffectShadow1}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -62,14 +71,16 @@
                             Orientation="Horizontal" 
                             VerticalAlignment="Center"
                             Margin="20,0">
-                    
+
                     <!--<TextBlock Foreground="BlueViolet" 
 Grid.Row="3" Grid.Column="0" FontSize="20" 
 VerticalAlignment="Center"  HorizontalAlignment="Center" 
 FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
-                    
+
                     <!-- 通知 -->
                     <Button Margin="5"  Style="{StaticResource ButtonIcon}" Foreground="Red" hc:IconElement.Geometry="{StaticResource Notice}"/>
+                    <!-- 主题设置按钮 -->
+                    <Button Margin="5" Style="{StaticResource ButtonIcon}" Command="{Binding OpenThemeSettingsCommand}"  ToolTip="主题设置" hc:IconElement.Geometry="{StaticResource SkinAntDesign}"/>
                     <!-- 用户信息 -->
                     <StackPanel Orientation="Horizontal" 
                                 VerticalAlignment="Center"
@@ -84,7 +95,7 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                                        HorizontalAlignment="Center"
                                        VerticalAlignment="Center"/>
                         </Border>
-                        
+
                         <StackPanel Margin="8,0,0,0">
                             <TextBlock Text="{Binding CurrentUser.RealName, FallbackValue=管理员}"
                                        FontWeight="Bold"
@@ -118,13 +129,14 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                         </Button.ContextMenu>
                     </Button>
                 </StackPanel>
+
             </Grid>
         </Border>
 
         <!-- 左侧菜单 -->
         <Border Grid.Row="1" 
                 Grid.Column="0" 
-                Background="#001529"
+                Background="{Binding MenuBackground}"
                 Effect="{StaticResource EffectShadow2}">
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled" 
@@ -161,7 +173,7 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                                                   CommandParameter="{Binding}"/>
                                 </StackPanel.InputBindings>
                                 <!--修改图标绑定-->
-                            <TextBlock 
+                                <TextBlock 
                             Text="{Binding Icon}"
                             FontFamily="{StaticResource AntDesignIcon}"
                             FontSize="16"
@@ -171,7 +183,7 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                                 <TextBlock Text="{Binding Name}"
                            VerticalAlignment="Center"
                            Foreground="White"/>
-       
+
 
                             </StackPanel>
                         </HierarchicalDataTemplate>
@@ -187,5 +199,53 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                 Background="#f0f2f5">
             <ContentControl prism:RegionManager.RegionName="ContentRegion"/>
         </Border>
+        <!-- 主题设置抽屉 -->
+        <hc:Drawer x:Name="ThemeSettingsDrawer"
+                   Grid.Row="1"
+                   Grid.ColumnSpan="2"
+                   IsOpen="{Binding IsSettingsOpen}"
+                   ShowMask="True">
+
+            <Border Style="{StaticResource ThemeSettingsPanelStyle}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="主题设置" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,20"/>
+
+                        <!-- 顶栏设置 -->
+                        <GroupBox Header="顶栏颜色" Margin="0,0,0,15">
+                            <hc:ColorPicker SelectedBrush="{Binding HeaderBrush, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </GroupBox>
+
+                        <!-- 菜单设置 -->
+                        <GroupBox Header="菜单颜色" Margin="0,0,0,15">
+                            <hc:ColorPicker SelectedBrush="{Binding MenuBrush, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </GroupBox>
+
+                        <!-- 按钮区域 -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                            <Button Content="重置" 
+                                    Command="{Binding ResetThemeSettingsCommand}" 
+                                    Style="{StaticResource ButtonWarning}" 
+                                    Margin="0,0,10,0" 
+                                    Width="80"/>
+
+                            <Button Content="应用" 
+                                    Command="{Binding ApplyThemeSettingsCommand}" 
+                                    Style="{StaticResource ButtonPrimary}" 
+                                    Margin="0,0,10,0" 
+                                    Width="80"/>
+
+                            <Button Content="保存" 
+                                    Command="{Binding SaveThemeSettingsCommand}" 
+                                    Style="{StaticResource ButtonSuccess}" 
+                                    Width="80"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </hc:Drawer>
     </Grid>
 </hc:Window>

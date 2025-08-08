@@ -48,5 +48,10 @@ namespace YY.Admin.Views
                 viewModel?.NavigateCommand.Execute(menuItem);
             }
         }
+
+        private void SettingsButton_Click(object sender, RoutedEventArgs e)
+        {
+          
+        }
     }
 }

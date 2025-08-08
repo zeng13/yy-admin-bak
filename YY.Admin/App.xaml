@@ -3,16 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:YY.Admin"
              xmlns:hc="https://handyorg.github.io/handycontrol"
-             xmlns:prism="http://prismlibrary.com/"
-            >
+             xmlns:prism="http://prismlibrary.com/"  >
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/SkinDefault.xaml"/>
                 <ResourceDictionary Source="pack://application:,,,/HandyControl;component/Themes/Theme.xaml"/>
-                <ResourceDictionary Source="/Styles/Icons.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Icons.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <!-- 注册AntDesignIcon字体 https://www.iconfont.cn/collections/detail?spm=a313x.collections_index.i1.d9df05512.2f7f3a81ioi9Qw&cid=9402 -->
             <FontFamily x:Key="AntDesignIcon">
                 Pack://application:,,,/YY.Admin;component/Resources/Icon/#iconfont
             </FontFamily>

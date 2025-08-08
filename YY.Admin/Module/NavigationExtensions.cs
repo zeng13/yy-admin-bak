@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using YY.Admin.ViewModels.Login;
 using YY.Admin.ViewModels;
 using YY.Admin.Views;
 
@@ -20,7 +19,6 @@ namespace YY.Admin
             // 注册404视图
             containerRegistry.RegisterForNavigation<NotFoundView>("NotFoundView");
             containerRegistry.RegisterForNavigation<DashboardView>("DashboardView");
-            containerRegistry.RegisterForNavigation<UserManagementView>("UserManagementView");
             //containerRegistry.RegisterForNavigation<RoleManagementView>("RoleManagementView");
             //containerRegistry.RegisterForNavigation<PermissionManagementView>("PermissionManagementView");
             //containerRegistry.RegisterForNavigation<OrderManagementView>("OrderManagementView");

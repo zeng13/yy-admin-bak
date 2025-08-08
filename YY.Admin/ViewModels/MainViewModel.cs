@@ -1,13 +1,15 @@
-﻿using HandyControl.Controls;
+﻿using Newtonsoft.Json;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Reflection;
 using System.Windows;
-using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Threading;
 using YY.Admin.Core;
-using YY.Admin.Core.BusinessException;
+using YY.Admin.Core.EventBus;
 using YY.Admin.Core.Session;
 using YY.Admin.Services;
 using YY.Admin.Services.Service.Auth;
@@ -32,15 +34,24 @@ namespace YY.Admin.ViewModels
         private readonly IRegionManager _regionManager;
         private readonly ILoggerService _logger;
         private readonly ISysMenuService _sysMenuService;
+        private readonly IDialogService _dialogService;
+        private readonly IEventAggregator _eventAggregator;
         private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
         private string _menuLoadingMessage = "加载菜单中...";
+      
+
         public MainViewModel(
             ISysAuthService authService, 
             IRegionManager regionManager,
             ILoggerService logger,
-            ISysMenuService sysMenuService)
+            ISysMenuService sysMenuService,
+            IDialogService dialogService,
+            IEventAggregator eventAggregator
+            )
         {
+            _dialogService = dialogService;
+            _eventAggregator = eventAggregator;
             _authService = authService;
             _regionManager = regionManager;
             Title = "后台管理系统";
@@ -60,8 +71,57 @@ namespace YY.Admin.ViewModels
             // 默认导航到仪表盘（延迟执行）
             ScheduleDefaultNavigation();
 
+            // 主题设置命令
+            OpenThemeSettingsCommand = new DelegateCommand(OpenThemeSettings);
+            ResetThemeSettingsCommand = new DelegateCommand(ResetThemeSettings);
+            ApplyThemeSettingsCommand = new DelegateCommand(ApplyThemeSettings);
+            SaveThemeSettingsCommand = new DelegateCommand(SaveThemeSettings);
+            // 加载初始主题设置
+            LoadThemeSettings();
+        }
+        #region 主题
+        private bool _isSettingsOpen;
+        public bool IsSettingsOpen
+        {
+            get => _isSettingsOpen;
+            set => SetProperty(ref _isSettingsOpen, value);
         }
 
+        // 主题设置相关属性
+        private SolidColorBrush _headerBrush = Brushes.White;
+        public SolidColorBrush HeaderBrush
+        {
+            get => _headerBrush;
+            set => SetProperty(ref _headerBrush, value);
+        }
+
+        private SolidColorBrush _menuBrush = (SolidColorBrush)new BrushConverter().ConvertFrom("#001529");
+        public SolidColorBrush MenuBrush
+        {
+            get => _menuBrush;
+            set => SetProperty(ref _menuBrush, value);
+        }
+
+        private SolidColorBrush _headerBackground = Brushes.White;
+        public SolidColorBrush HeaderBackground
+        {
+            get => _headerBackground;
+            set => SetProperty(ref _headerBackground, value);
+        }
+
+        private SolidColorBrush _menuBackground = (SolidColorBrush)new BrushConverter().ConvertFrom("#001529");
+        public SolidColorBrush MenuBackground
+        {
+            get => _menuBackground;
+            set => SetProperty(ref _menuBackground, value);
+        }
+        // 主题设置命令
+        public ICommand OpenThemeSettingsCommand { get; }
+        public ICommand ResetThemeSettingsCommand { get; }
+        public ICommand ApplyThemeSettingsCommand { get; }
+        public ICommand SaveThemeSettingsCommand { get; }
+
+        #endregion
         public SysUser? CurrentUser
         {
             get => _currentUser;
@@ -80,7 +140,7 @@ namespace YY.Admin.ViewModels
             get => _menuLoadingMessage;
             private set => SetProperty(ref _menuLoadingMessage, value);
         }
-
+ 
         public DelegateCommand LogoutCommand { get; }
         public DelegateCommand<MenuItem> NavigateCommand { get; }
         public DelegateCommand RetryLoadMenuCommand { get; }
@@ -127,12 +187,6 @@ namespace YY.Admin.ViewModels
         /// </summary>
         private void ConvertMenuTreeToViewModel(List<MenuOutput> menuTree)
         {
-           // var result = new ObservableCollection<MenuItem>();
-            //MenuItems.Add(new MenuItem { Name = "仪表盘", Icon = "DashboardOutlined", ViewName = nameof(DashboardView) });
-            //var systemMenu = new MenuItem { Name = "系统管理", Icon = "HomeIcon" };
-            //systemMenu.Children.Add(new MenuItem { Name = "用户管理", Icon = "UserOutlined", ViewName = nameof(UserManagementView) });
-            //systemMenu.Children.Add(new MenuItem { Name = "角色管理", Icon = "TeamOutlined", ViewName = "RoleManagementView" });
-            //MenuItems.Add(systemMenu);
             // 过滤并排序菜单项：只包含目录和菜单类型，排除按钮类型，并按排序号排序
             var rootMenus = menuTree
                 .Where(m => m.Type == MenuTypeEnum.Dir || m.Type == MenuTypeEnum.Menu)
@@ -343,5 +397,87 @@ namespace YY.Admin.ViewModels
             }
             return htmlEntity;
         }
+        #region 主题
+        private void OpenThemeSettings()
+        {
+            // 加载当前应用到预览区
+            HeaderBrush = HeaderBackground;
+            MenuBrush = MenuBackground;
+            IsSettingsOpen = true;
+        }
+
+        private void ResetThemeSettings()
+        {
+            // 重置为默认值
+            HeaderBrush = Brushes.White;
+            MenuBrush = (SolidColorBrush)new BrushConverter().ConvertFrom("#001529");
+        }
+
+        private void ApplyThemeSettings()
+        {
+            // 应用预览效果
+            HeaderBackground = HeaderBrush;
+            MenuBackground = MenuBrush;
+        }
+
+        private void SaveThemeSettings()
+        {
+            try
+            {
+                var settings = new ThemeSettings
+                {
+                    HeaderBackground = HeaderBrush.Color.ToString(),
+                    MenuBackground = MenuBrush.Color.ToString()
+                };
+
+                // 保存到文件
+                var json = JsonConvert.SerializeObject(settings, Formatting.Indented);
+                var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "themeSettings.json");
+                File.WriteAllText(filePath, json);
+
+                // 关闭设置面板
+                IsSettingsOpen = false;
+
+                // 应用最终设置
+                ApplyThemeSettings();
+                //通知主题变更
+                _eventAggregator.GetEvent<ThemeChangedEvent>().Publish(settings);
+            }
+            catch (Exception ex)
+            {
+                _logger.Error($"保存主题设置失败: {ex.Message}", ex);
+            }
+        }
+
+        private void LoadThemeSettings()
+        {
+            try
+            {
+                var filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "themeSettings.json");
+                if (File.Exists(filePath))
+                {
+                    var json = File.ReadAllText(filePath);
+                    var settings = JsonConvert.DeserializeObject<ThemeSettings>(json);
+
+                    if (!string.IsNullOrEmpty(settings.HeaderBackground))
+                    {
+                        HeaderBackground = new SolidColorBrush(
+                            (Color)ColorConverter.ConvertFromString(settings.HeaderBackground));
+                    }
+
+                    if (!string.IsNullOrEmpty(settings.MenuBackground))
+                    {
+                        MenuBackground = new SolidColorBrush(
+                            (Color)ColorConverter.ConvertFromString(settings.MenuBackground));
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.Error($"加载主题设置失败: {ex.Message}", ex);
+            }
+        }
+        #endregion
+
     }
 }
