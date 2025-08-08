@@ -25,7 +25,13 @@ YY-Admin 使开发者能够专注于业务逻辑实现，大幅提升开发效�
 🔒 **完善权限体系**：细粒度的角色和权限控制  
 📱 **响应式布局**：适配不同屏幕尺寸  
 ⚙️ **模块化架构**：支持功能模块灵活扩展
-
+## 🍁说明
+1.  支持各种数据库，后台配置文件自行修改（自动生成数据库及种子数据）
+2.  前端运行步骤：1、安装依赖pnpm install 2、运行pnpm run dev 3、打包pnpm run build
+3.  QQ交流群1：[87333204](https://jq.qq.com/?_wv=1027&k=1t8iqf0G)  QQ交流群2：[252381476](https://jq.qq.com/?_wv=1027&k=IkzihDcL)  
+4.  演示环境1：https://demo.adminnet.top  账号：superadmin  密码：Admin.NET++010101
+5. [GitHub 镜像地址](https://github.com/zuohuaijun/Admin.NET.git)  [Gitee 镜像地址](https://gitee.com/zuohuaijun/Admin.NET.git)  [GitCode 镜像地址](https://gitcode.com/zuohuaijun/Admin.NET.git)
+6.  在线文档 [https://adminnet.top/](https://adminnet.top/)
 ## 软件架构
 
 ### 技术栈
