@@ -7,7 +7,7 @@
     </tr>
 </table>
 
-## 介绍
+##📙介绍
 
 YY-Admin 是一个基于 WPF 的现代后端管理系统通用框架，专为快速构建企业级管理后台而设计。  
 该框架融合了前沿的 WPF 开发技术和最佳实践，提供了丰富的 UI 组件、  
@@ -18,7 +18,7 @@ YY-Admin 是一个基于 WPF 的现代后端管理系统通用框架，专为快
 支持快速扩展业务功能。通过精心设计的界面布局和交互体验，  
 YY-Admin 使开发者能够专注于业务逻辑实现，大幅提升开发效率。
 
-**核心价值**：
+**🎁核心价值**：
 
 🚀 **快速开发**：提供通用管理功能模板，减少重复编码  
 🎨 **现代化界面**：基于 HandyControl 的优雅 UI 设计  
@@ -27,11 +27,10 @@ YY-Admin 使开发者能够专注于业务逻辑实现，大幅提升开发效�
 ⚙️ **模块化架构**：支持功能模块灵活扩展
 ## 🍁说明
 1.  支持各种数据库，后台配置文件自行修改（自动生成数据库及种子数据）
-2.  前端运行步骤：1、安装依赖pnpm install 2、运行pnpm run dev 3、打包pnpm run build
-3.  QQ交流群1：[87333204](https://jq.qq.com/?_wv=1027&k=1t8iqf0G)  QQ交流群2：[252381476](https://jq.qq.com/?_wv=1027&k=IkzihDcL)  
-4.  演示环境1：https://demo.adminnet.top  账号：superadmin  密码：Admin.NET++010101
-5. [GitHub 镜像地址](https://github.com/zuohuaijun/Admin.NET.git)  [Gitee 镜像地址](https://gitee.com/zuohuaijun/Admin.NET.git)  [GitCode 镜像地址](https://gitcode.com/zuohuaijun/Admin.NET.git)
-6.  在线文档 [https://adminnet.top/](https://adminnet.top/)
+2.  
+3.  
+4.  
+5.
 ## 软件架构
 
 ### 技术栈
@@ -65,7 +64,7 @@ YY-Admin
 │   ├── MainViewModel.cs   # 主窗口逻辑
 │   └── ...                # 其他视图模型
 └── App.xaml.cs            # 应用入口和配置
-
+```
 ##启动
 YY.Admin.Application/Configuration/appsettings.json（初始化都设置为true）
 
