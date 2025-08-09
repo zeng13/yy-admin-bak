@@ -4,6 +4,7 @@
            xmlns:hc="https://handyorg.github.io/handycontrol"
            xmlns:prism="http://prismlibrary.com/"
            prism:ViewModelLocator.AutoWireViewModel="True"
+           Icon="/Resources/Icon/logo.ico"
            Title="{Binding Title}"
            Width="500"
            Height="750"
@@ -31,9 +32,9 @@
                             Height="60" 
                             CornerRadius="30"
                             HorizontalAlignment="Center">
-                        <TextBlock Text="&#xE7EF;" 
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="24"
+                        <TextBlock Text="&#xe605;" 
+                                   FontFamily="{StaticResource AntDesignIcon}"
+                                   FontSize="30"
                                    Foreground="White"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>

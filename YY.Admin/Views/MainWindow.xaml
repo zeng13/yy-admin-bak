@@ -6,6 +6,7 @@
 
            prism:ViewModelLocator.AutoWireViewModel="True"
            xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+           Icon="/Resources/Icon/logo.ico"
            Title="{Binding Title}"
            Width="1200"
            Height="800"
@@ -52,9 +53,9 @@
                             Width="32" 
                             Height="32" 
                             CornerRadius="16">
-                        <TextBlock Text="&#xE7EF;" 
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="14"
+                        <TextBlock Text="&#xe92b;" 
+                                   FontFamily="{StaticResource AntDesignIcon}"
+                                   FontSize="30"
                                    Foreground="White"
                                    HorizontalAlignment="Center"
                                    VerticalAlignment="Center"/>
