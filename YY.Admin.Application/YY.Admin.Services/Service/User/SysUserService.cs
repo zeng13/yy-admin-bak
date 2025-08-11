@@ -1,54 +1,48 @@
-﻿namespace YY.Admin.Services.Service.User
+﻿
+using SqlSugar;
+using YY.Admin.Core.Session;
+
+namespace YY.Admin.Services.Service.User
 {
     public class SysUserService : ISysUserService, ISingletonDependency
     {
-        // 模拟数据，实际使用时连接数据库
-        private readonly List<SysUser> _users = new()
+        private readonly ISysOrgService _sysOrgService;
+        private readonly ISqlSugarClient _dbContext;
+        public SysUserService(ISysOrgService orgService, ISqlSugarClient dbContext)
         {
-          
-        };
-
+            _sysOrgService = orgService;
+            _dbContext = dbContext;
+        }
         public async Task<List<SysUser>> GetUsersAsync()
         {
             await Task.Delay(200);
-            return _users.ToList();
+            return new List<SysUser>();
         }
 
-        public async Task<SysUser?> GetUserByIdAsync(int id)
+        public async Task<SqlSugarPagedList<UserOutput>> PageAsync(PageUserInput input)
         {
-            await Task.Delay(100);
-            return _users.FirstOrDefault(u => u.Id == id);
-        }
-
-        public async Task<bool> CreateUserAsync(SysUser user)
-        {
-            await Task.Delay(300);
-            user.Id = _users.Max(u => u.Id) + 1;
-            _users.Add(user);
-            return true;
-        }
-
-        public async Task<bool> UpdateUserAsync(SysUser user)
-        {
-            await Task.Delay(200);
-            var existingUser = _users.FirstOrDefault(u => u.Id == user.Id);
-            if (existingUser != null)
-            {
-                return true;
-            }
-            return false;
-        }
-
-        public async Task<bool> DeleteUserAsync(int id)
-        {
-            await Task.Delay(150);
-            var user = _users.FirstOrDefault(u => u.Id == id);
-            if (user != null)
-            {
-                _users.Remove(user);
-                return true;
-            }
-            return false;
+            //获取子节点Id集合(包含自己)
+            var orgList = await _sysOrgService.GetChildIdListWithSelfById(input.OrgId);
+            return await _dbContext.Queryable<SysUser>()
+                       .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
+                       .LeftJoin<SysPos>((u, a, b) => u.PosId == b.Id)
+                       .Where(u => u.AccountType != AccountTypeEnum.SuperAdmin)
+                       .WhereIF(input.OrgId > 0, u => orgList.Contains(u.OrgId))
+                       .WhereIF(!AppSession.CurrentUser.IsSuperAdmin, u => u.AccountType != AccountTypeEnum.SysAdmin)
+                       .WhereIF(AppSession.CurrentUser.IsSuperAdmin && input.TenantId > 0, u => u.TenantId == input.TenantId)
+                       .WhereIF(!string.IsNullOrWhiteSpace(input.Account), u => u.Account.Contains(input.Account))
+                       .WhereIF(!string.IsNullOrWhiteSpace(input.RealName), u => u.RealName.Contains(input.RealName))
+                       .WhereIF(!string.IsNullOrWhiteSpace(input.PosName), (u, a, b) => b.Name.Contains(input.PosName))
+                       .WhereIF(!string.IsNullOrWhiteSpace(input.Phone), u => u.Phone.Contains(input.Phone))
+                       .OrderBy(u => new { u.OrderNo, u.Id })
+                       .Select((u, a, b) => new UserOutput
+                       {
+                           OrgName = a.Name,
+                           PosName = b.Name,
+                           RoleName = SqlFunc.Subqueryable<SysUserRole>().LeftJoin<SysRole>((m, n) => m.RoleId == n.Id).Where(m => m.UserId == u.Id).SelectStringJoin((m, n) => n.Name, ","),
+                           DomainAccount = SqlFunc.Subqueryable<SysUserLdap>().Where(m => m.UserId == u.Id).Select(m => m.Account)
+                       }, true)
+                       .ToPagedListAsync(input.Page, input.PageSize);
         }
     }
 }

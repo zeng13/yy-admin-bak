@@ -1,10 +1,19 @@
-﻿using Microsoft.Data.Sqlite;
+﻿using Mapster;
+using Microsoft.Data.Sqlite;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using NewLife;
+using Prism.Ioc;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Data;
 using System.Diagnostics;
+using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
 using Yitter.IdGenerator;
 using YY.Admin.Core.Extension;
 using YY.Admin.Core.Option;
@@ -13,17 +22,17 @@ using DbType = SqlSugar.DbType;
 
 namespace YY.Admin.Core.SqlSugar
 {
-    public class SqlSugarDbContext : ISqlSugarDbContext
+    public static class SqlSugarSetup
     {
-        public SqlSugarClient Db { get; }
+        // 多租户实例
+        public static ITenant ITenant { get; set; }
+
         // 是否正在处理种子数据
         private static bool _isHandlingSeedData = false;
-        private readonly DbConnectionOptions _dbConnectionOptions;
-        private  readonly ILoggerService _logger;
-        public SqlSugarDbContext(DbConnectionOptions dbConnectionOptions, ILoggerService logger)
+        public static void AddSqlSugar(this IContainerRegistry containerRegistry,IConfiguration configuration)
         {
-            _logger = logger;
-            _dbConnectionOptions = dbConnectionOptions;
+            // 直接读取配置
+            var dbOptions = configuration.GetSection("DbConnection").Get<DbConnectionOptions>();
             // 注册雪花Id
             var snowIdOpt = new IdGeneratorOptions
             {
@@ -37,7 +46,6 @@ namespace YY.Admin.Core.SqlSugar
                 BaseTime = DateTime.Now.AddYears(-30)
             };
             YitIdHelper.SetIdGenerator(snowIdOpt);
-
             // 自定义 SqlSugar 雪花ID算法
             SnowFlakeSingle.WorkId = snowIdOpt.WorkerId;
             StaticConfig.CustomSnowFlakeFunc = () =>
@@ -50,9 +58,18 @@ namespace YY.Admin.Core.SqlSugar
             {
                 CustomTypeProvider = new SqlSugarTypeProvider()
             };
-            Db = new SqlSugarClient(SetDbConfig(_dbConnectionOptions.ConnectionConfigs));
-            SetDbAop(Db, _dbConnectionOptions.ConnectionConfigs, _dbConnectionOptions.EnableConsoleSql, _dbConnectionOptions.SuperAdminIgnoreIDeletedFilter, _logger);
-            InitDatabase(Db, _dbConnectionOptions.ConnectionConfigs, _logger);
+            dbOptions!.ConnectionConfigs=SetDbConfig(dbOptions.ConnectionConfigs);
+
+            SqlSugarScope sqlSugar = new(dbOptions.ConnectionConfigs.Adapt<ConnectionConfig>(), db =>
+            {
+                var dbProvider = db.GetConnectionScope(dbOptions.ConnectionConfigs.ConfigId);
+                SetDbAop(dbProvider, dbOptions.ConnectionConfigs, dbOptions.EnableConsoleSql, dbOptions.SuperAdminIgnoreIDeletedFilter);
+            });
+            ITenant = sqlSugar;
+            // 注册为单例服务（Prism 方式）
+            containerRegistry.RegisterInstance<ISqlSugarClient>(sqlSugar);
+            InitDatabase(sqlSugar, dbOptions.ConnectionConfigs);
+
         }
         /// <summary>
         /// 配置Aop
@@ -60,7 +77,7 @@ namespace YY.Admin.Core.SqlSugar
         /// <param name="db"></param>
         /// <param name="enableConsoleSql"></param>
         /// <param name="superAdminIgnoreIDeletedFilter"></param>
-        public static void SetDbAop(SqlSugarClient db, DbConnectionConfig config, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter, ILoggerService logger)
+        public static void SetDbAop(SqlSugarScopeProvider db, DbConnectionConfig config, bool enableConsoleSql, bool superAdminIgnoreIDeletedFilter)
         {
             // 设置超时时间
             db.Ado.CommandTimeOut = 30;
@@ -70,8 +87,8 @@ namespace YY.Admin.Core.SqlSugar
             {
                 db.Aop.OnLogExecuting = (sql, pars) =>
                 {
-                   //var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetNativeSql(sql, pars)}\r\n";
-                    var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetSqlString(dbType:config.DbType, sql, pars)}\r\n";
+                    //var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetNativeSql(sql, pars)}\r\n";
+                    var log = $"【{DateTime.Now}——执行SQL】\r\n{UtilMethods.GetSqlString(dbType: config.DbType, sql, pars)}\r\n";
                     var originColor = Console.ForegroundColor;
                     if (sql.StartsWith("SELECT", StringComparison.OrdinalIgnoreCase))
                         Console.ForegroundColor = ConsoleColor.Green;
@@ -88,7 +105,7 @@ namespace YY.Admin.Core.SqlSugar
                 if (ex.Parametres == null) return;
                 var log = $"【{DateTime.Now}——错误SQL】\r\n{UtilMethods.GetSqlString(config.DbType, ex.Sql, (SugarParameter[])ex.Parametres)}\r\n";
                 Debug.WriteLine(log);
-                logger.Error(log, ex);
+               // logger.Error(log, ex);
             };
             db.Aop.OnLogExecuted = (sql, pars) =>
             {
@@ -100,7 +117,7 @@ namespace YY.Admin.Core.SqlSugar
                 var firstMethodName = db.Ado.SqlStackTrace.FirstMethodName; // 方法名
                 var log = $"【{DateTime.Now}——超时SQL】\r\n【所在文件名】：{fileName}\r\n【代码行数】：{fileLine}\r\n【方法名】：{firstMethodName}\r\n" + $"【SQL语句】：{UtilMethods.GetNativeSql(sql, pars)}";
                 Debug.WriteLine(log);
-                logger.Warning(log);
+               // logger.Warning(log);
             };
             var isSuperAdmin = AppSession.CurrentUser?.AccountType == AccountTypeEnum.SuperAdmin;
 
@@ -112,8 +129,8 @@ namespace YY.Admin.Core.SqlSugar
             if (isSuperAdmin) return;
 
             // 配置租户过滤器
-            var tenantId = AppSession.CurrentUser?.TenantId??0;
-            if (tenantId>0)
+            var tenantId = AppSession.CurrentUser?.TenantId ?? 0;
+            if (tenantId > 0)
                 db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == tenantId);
         }
         /// <summary>
@@ -174,12 +191,12 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="db">SqlSugarScope 实例</param>
         /// <param name="config">数据库连接配置</param>
-        private static void InitDatabase(SqlSugarClient db, DbConnectionConfig config, ILoggerService logger)
+        private static void InitDatabase(SqlSugarScope db, DbConnectionConfig config)
         {
             var dbProvider = db.GetConnectionScope(config.ConfigId);
 
             // 等待数据库连接就绪
-            WaitForDatabaseReady(dbProvider, logger);
+            WaitForDatabaseReady(dbProvider);
 
             // 初始化数据库
             if (config.DbSettings.EnableInitDb)
@@ -193,7 +210,7 @@ namespace YY.Admin.Core.SqlSugar
             {
                 //Log.Information($"初始化表结构 {config.DbType} - {config.ConfigId}");
                 var entityTypes = GetEntityTypesForInit(config);
-                InitializeTables(dbProvider, entityTypes, config, logger);
+                InitializeTables(dbProvider, entityTypes, config);
             }
             //// 初始化视图
             //if (config.DbSettings.EnableInitView) InitView(dbProvider);
@@ -205,12 +222,12 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="db">SqlSugarScope 实例</param>
         /// <param name="config">数据库连接配置</param>
-        private static void InitSeedData(SqlSugarClient db, DbConnectionConfig config)
+        private static void InitSeedData(SqlSugarScope db, DbConnectionConfig config)
         {
             var dbProvider = db.GetConnectionScope(config.ConfigId);
             _isHandlingSeedData = true;
 
-           // Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
+            // Log.Information($"初始化种子数据 {config.DbType} - {config.ConfigId}");
             var seedDataTypes = GetSeedDataTypes(config);
 
             int count = 0, sum = seedDataTypes.Count;
@@ -355,14 +372,14 @@ namespace YY.Admin.Core.SqlSugar
         /// <param name="dbProvider">SqlSugarScopeProvider 实例</param>
         /// <param name="entityTypes">实体类型列表</param>
         /// <param name="config">数据库连接配置</param>
-        private static void InitializeTables(SqlSugarScopeProvider dbProvider, List<Type> entityTypes, DbConnectionConfig config, ILoggerService logger)
+        private static void InitializeTables(SqlSugarScopeProvider dbProvider, List<Type> entityTypes, DbConnectionConfig config)
         {
             int count = 0, sum = entityTypes.Count;
             var tasks = entityTypes.Select(entityType => Task.Run(() =>
             {
                 Console.WriteLine($"初始化表结构 {entityType.FullName,-64} ({config.ConfigId} - {Interlocked.Increment(ref count):D003}/{sum:D003})");
-                UpdateNullableColumns(dbProvider, entityType, logger);
-                InitializeTable(dbProvider, entityType, logger);
+                UpdateNullableColumns(dbProvider, entityType);
+                InitializeTable(dbProvider, entityType);
             }));
 
             Task.WhenAll(tasks).GetAwaiter().GetResult();
@@ -372,7 +389,7 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="dbProvider">SqlSugarScopeProvider 实例</param>
         /// <param name="entityType">实体类型</param>
-        private static void UpdateNullableColumns(SqlSugarScopeProvider dbProvider, Type entityType, ILoggerService logger)
+        private static void UpdateNullableColumns(SqlSugarScopeProvider dbProvider, Type entityType)
         {
             var entityInfo = dbProvider.EntityMaintenance.GetEntityInfo(entityType);
             var dbColumns = dbProvider.DbMaintenance.GetColumnInfosByTableName(entityInfo.DbTableName) ?? new List<DbColumnInfo>();
@@ -383,14 +400,14 @@ namespace YY.Admin.Core.SqlSugar
                 Retry(() =>
                 {
                     dbProvider.DbMaintenance.UpdateColumn(entityInfo.DbTableName, dbColumn);
-                }, maxRetry: 3, retryIntervalMs: 1000, logger);
+                }, maxRetry: 3, retryIntervalMs: 1000);
             }
         }
         /// <summary>
         /// 等待数据库就绪
         /// </summary>
         /// <param name="dbProvider"></param>
-        private static void WaitForDatabaseReady(SqlSugarScopeProvider db, ILoggerService logger)
+        private static void WaitForDatabaseReady(SqlSugarScopeProvider db)
         {
             do
             {
@@ -400,12 +417,12 @@ namespace YY.Admin.Core.SqlSugar
                         db.Ado.Connection.Open();
 
                     // 如果连接成功，直接返回
-                    logger.Information("数据库连接成功。");
+                    //logger.Information("数据库连接成功。");
                     return;
                 }
                 catch (Exception ex)
                 {
-                    logger.Warning($"数据库尚未就绪，等待中... 错误：{ex.Message}");
+                   // logger.Warning($"数据库尚未就绪，等待中... 错误：{ex.Message}");
                     Thread.Sleep(1000);
                 }
             } while (true);
@@ -416,7 +433,7 @@ namespace YY.Admin.Core.SqlSugar
         /// <param name="action"></param>
         /// <param name="maxRetry"></param>
         /// <param name="retryIntervalMs"></param>
-        private static void Retry(Action action, int maxRetry, int retryIntervalMs, ILoggerService logger)
+        private static void Retry(Action action, int maxRetry, int retryIntervalMs)
         {
             int attempt = 0;
             while (true)
@@ -430,9 +447,9 @@ namespace YY.Admin.Core.SqlSugar
                 {
                     if (++attempt >= maxRetry)
                     {
-                        logger.Error($"简单的重试机制:{ex.Message}"); throw;
+                       // logger.Error($"简单的重试机制:{ex.Message}"); throw;
                     }
-                    logger.Information($"数据库忙，正在重试... (尝试 {attempt}/{maxRetry})");
+                    //logger.Information($"数据库忙，正在重试... (尝试 {attempt}/{maxRetry})");
                     Thread.Sleep(retryIntervalMs);
                 }
             }
@@ -520,7 +537,7 @@ namespace YY.Admin.Core.SqlSugar
         /// </summary>
         /// <param name="dbProvider">SqlSugarScopeProvider 实例</param>
         /// <param name="entityType">实体类型</param>
-        private static void InitializeTable(SqlSugarScopeProvider dbProvider, Type entityType, ILoggerService logger)
+        private static void InitializeTable(SqlSugarScopeProvider dbProvider, Type entityType)
         {
             Retry(() =>
             {
@@ -532,8 +549,7 @@ namespace YY.Admin.Core.SqlSugar
                 {
                     dbProvider.CodeFirst.SplitTables().InitTables(entityType);
                 }
-            }, maxRetry: 3, retryIntervalMs: 1000, logger);
+            }, maxRetry: 3, retryIntervalMs: 1000);
         }
-
     }
 }

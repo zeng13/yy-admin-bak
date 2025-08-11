@@ -13,11 +13,11 @@ namespace YY.Admin.Services.Service.Menu
 {
     public class SysMenuService : ISysMenuService, ISingletonDependency
     {
-        private readonly ISqlSugarDbContext _dbContext;
+        private readonly ISqlSugarClient _dbContext;
         private readonly SysUserRoleService _sysUserRoleService; 
         private readonly SysRoleMenuService _sysRoleMenuService; 
         public SysMenuService(
-            ISqlSugarDbContext context,
+            ISqlSugarClient context,
                  SysRoleMenuService sysRoleMenuService,
             SysUserRoleService sysUserRoleService) {
             _dbContext=context;
@@ -67,23 +67,23 @@ namespace YY.Admin.Services.Service.Menu
             {
                 if (tenantId <= 0)
                 {
-                    query = _dbContext.Db.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(false, (u, t) => true);
+                    query = _dbContext.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(false, (u, t) => true);
                 }
                 else
                 {
                     // 指定租户的菜单
-                    var menuIds = _dbContext.Db.Queryable<SysTenantMenu>().Where(u => u.TenantId == tenantId).ToList(u => u.MenuId) ?? new();
+                    var menuIds = _dbContext.Queryable<SysTenantMenu>().Where(u => u.TenantId == tenantId).ToList(u => u.MenuId) ?? new();
 
                     // 种子菜单
                     //menuIds.AddRange(new SysMenuSeedData().HasData().Select(u => u.Id).ToList());
 
                     menuIds = menuIds.Distinct().ToList();
-                    query = _dbContext.Db.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(false, (u, t) => true).Where(u => menuIds.Contains(u.Id));
+                    query = _dbContext.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(false, (u, t) => true).Where(u => menuIds.Contains(u.Id));
                 }
             }
             else
             {
-                query = _dbContext.Db.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(tenantId > 0, (u, t) => t.TenantId == tenantId && u.Id == t.MenuId);
+                query = _dbContext.Queryable<SysMenu>().InnerJoinIF<SysTenantMenu>(tenantId > 0, (u, t) => t.TenantId == tenantId && u.Id == t.MenuId);
             }
 
             return (query, tenantId);

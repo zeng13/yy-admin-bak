@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SqlSugar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,8 +9,8 @@ namespace YY.Admin.Services.Service.User
 {
     public class SysUserRoleService : ISysUserRoleService, ISingletonDependency
     {
-        private readonly ISqlSugarDbContext _dbContext;
-        public SysUserRoleService(ISqlSugarDbContext context) {
+        private readonly ISqlSugarClient _dbContext;
+        public SysUserRoleService(ISqlSugarClient context) {
             _dbContext=context;
         }
         /// <summary>
@@ -19,7 +20,7 @@ namespace YY.Admin.Services.Service.User
         /// <returns></returns>
         public async Task<List<long>> GetUserRoleIdList(long userId)
         {
-            return await _dbContext.Db.Queryable<SysUserRole>()
+            return await _dbContext.Queryable<SysUserRole>()
            .Where(u => u.UserId == userId).Select(u => u.RoleId).ToListAsync();
         }
     }

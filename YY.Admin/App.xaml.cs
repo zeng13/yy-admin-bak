@@ -54,8 +54,8 @@ namespace YY.Admin
             containerRegistry.AddProjectOptions(_configuration);
             // 注册缓存服务
             containerRegistry.AddNewLifeCache(_configuration);
-            // 注册数据库上下文
-            containerRegistry.RegisterSingleton<ISqlSugarDbContext, SqlSugarDbContext>();
+            //注册数据库服务
+            containerRegistry.AddDbContext(_configuration);
             //注册通知事件服务
             containerRegistry.AddNotificationEventBus();
             // 服务注册

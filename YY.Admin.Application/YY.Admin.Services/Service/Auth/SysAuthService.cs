@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using SqlSugar;
+using System.Security.Cryptography;
 using YY.Admin.Core.Session;
 using YY.Admin.Core.Util;
 using YY.Admin.Services.Service.Config;
@@ -10,11 +11,11 @@ namespace YY.Admin.Services.Service.Auth
         public SysUser? CurrentUser => _currentUser;
         public event EventHandler<SysUser?>? UserChanged;
         private readonly ISysCacheService _sysCacheService;
-        private readonly ISqlSugarDbContext _dbContext;
+        private readonly ISqlSugarClient _dbContext;
         private readonly ISysConfigService _sysConfigService;
         private readonly IEventAggregator _eventAggregator;
         public SysAuthService(
-            ISqlSugarDbContext dbContext,
+            ISqlSugarClient dbContext,
             ISysCacheService sysCacheService,
             ISysConfigService sysConfigService,
             IEventAggregator eventAggregator) {
@@ -41,7 +42,7 @@ namespace YY.Admin.Services.Service.Auth
                     };
                 }
                 // 账号是否存在
-                var user = await _dbContext.Db.Queryable<SysUser>().Includes(u => u.SysOrg).ClearFilter()
+                var user = await _dbContext.Queryable<SysUser>().Includes(u => u.SysOrg).ClearFilter()
                     .WhereIF(request.TenantId > 0, u => u.AccountType == AccountTypeEnum.SuperAdmin || u.TenantId == request.TenantId)
                     .WhereIF(!string.IsNullOrWhiteSpace(request.Username), u => u.Account.Equals(request.Username) || u.Phone.Equals(request.Username))
                     .FirstAsync();
@@ -130,7 +131,7 @@ namespace YY.Admin.Services.Service.Auth
             //(user.LastLoginAddress, double? longitude, double? latitude) = CommonUtil.GetIpAddress(user.LastLoginIp);
             user.LastLoginTime = DateTime.Now;
             user.LastLoginDevice = DeviceInfoUtil.GetOsVersion();
-            await _dbContext.Db.Updateable(user).UpdateColumns(u => new
+            await _dbContext.Updateable(user).UpdateColumns(u => new
             {
                 u.LastLoginIp,
                 //u.LastLoginAddress,
