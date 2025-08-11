@@ -53,12 +53,17 @@
                             Width="32" 
                             Height="32" 
                             CornerRadius="16">
-                        <TextBlock Text="&#xe92b;" 
+                        <!-- 替换为图片 -->
+                        <Image Source="/Resources/Icon/logo.png" 
+                           Width="32"
+                           Height="32"
+                           VerticalAlignment="Center"/> 
+                        <!--<TextBlock Text="&#xe92b;" 
                                    FontFamily="{StaticResource AntDesignIcon}"
                                    FontSize="30"
                                    Foreground="White"
                                    HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                                   VerticalAlignment="Center"/>-->
                     </Border>
                     <TextBlock Text="{Binding Title}"
                                FontSize="18"

@@ -11,6 +11,7 @@
   <ItemGroup>
     <None Remove="Resources\Icon\iconfont.ttf" />
     <None Remove="Resources\Icon\logo.ico" />
+    <None Remove="Resources\Icon\logo.png" />
     <None Remove="Resources\Icon\logo2.png" />
     <None Remove="Resources\Icon\polychromeiconfont.ttf" />
   </ItemGroup>
@@ -35,6 +36,7 @@
     <Resource Include="Resources\Icon\logo.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+    <Resource Include="Resources\Icon\logo.png" />
   </ItemGroup>
 
   <ItemGroup>
