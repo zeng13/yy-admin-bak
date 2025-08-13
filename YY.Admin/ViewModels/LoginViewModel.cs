@@ -1,9 +1,9 @@
-using YY.Admin.Views;
+﻿using YY.Admin.Views;
 using YY.Admin.Core;
 using YY.Admin.EventBus;
 using YY.Admin.Services.Service.Auth;
 using YY.Admin.Services;
-using SqlSugar;
+using System.Windows;
 
 namespace YY.Admin.ViewModels
 {
@@ -22,11 +22,12 @@ namespace YY.Admin.ViewModels
         {
             _authService = authService;
             Title = "系统登录";
+
             LoginCommand = new DelegateCommand(async () => await LoginAsync(), CanLogin)
                 .ObservesProperty(() => Username)
                 .ObservesProperty(() => Password)
                 .ObservesProperty(() => IsLoading);
-            //_userEvent= subscriber;
+            //_userEvent = subscriber;
             //_userEvent.SubscribeEvents();
         }
 
@@ -81,8 +82,8 @@ namespace YY.Admin.ViewModels
 
                 if (response.Success)
                 {
-                   // 登录成功，打开主窗口
-                   var container = ContainerLocator.Current;
+                    // 登录成功，打开主窗口
+                    var container = ContainerLocator.Current;
                     var mainWindow = container.Resolve<MainWindow>();
                     System.Windows.Application.Current.MainWindow?.Hide();
                     System.Windows.Application.Current.MainWindow = mainWindow;

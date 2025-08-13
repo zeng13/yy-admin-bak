@@ -19,13 +19,9 @@
   <ItemGroup>
     <Folder Include="Styles\" />
     <Folder Include="ViewModels\Dialogs\" />
-    <Folder Include="ViewModels\System\" />
+    <Folder Include="ViewModels\SysManage\" />
     <Folder Include="Views\Dialogs\" />
-    <Folder Include="Views\System\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="Prism.DryIoc" Version="9.0.537" />
+    <Folder Include="Views\SysManage\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -4,10 +4,11 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using YY.Admin.Core.Extension;
 
 namespace YY.Admin.Core.Util
 {
-    public static class EnumHelper
+    public static class EnumUtil
     {
         //
         // 摘要:
@@ -136,6 +137,42 @@ namespace YY.Admin.Core.Util
             }
 
             return dictionary;
+        }
+        /// <summary>
+        /// 获取操作码的查询操作枚举表示
+        /// </summary>
+        /// <param name="code">操作码</param>
+        /// <returns></returns>
+        public static FilterOperateEnum GetFilterOperate(string code)
+        {
+            //code.CheckNotNullOrEmpty("code");
+            Type type = typeof(FilterOperateEnum);
+            MemberInfo[] members = type.GetMembers(BindingFlags.Public | BindingFlags.Static);
+            foreach (MemberInfo member in members)
+            {
+                FilterOperateEnum operate = member.Name.CastTo<FilterOperateEnum>();
+                if (operate.ToOperateCode() == code)
+                {
+                    return operate;
+                }
+            }
+            throw new NotSupportedException("获取操作码的查询操作枚举表示时不支持代码：" + code);
+        }
+        /// <summary>
+        /// 把查询操作的枚举表示转换为操作码
+        /// </summary>
+        /// <param name="operate">查询操作的枚举表示</param>
+        public static string ToOperateCode(this FilterOperateEnum operate)
+        {
+            Type type = operate.GetType();
+            MemberInfo[] members = type.GetMember(operate.CastTo<string>());
+            if (members.Length == 0)
+            {
+                return null;
+            }
+
+            OperateCodeAttribute attribute = members[0].GetAttribute<OperateCodeAttribute>();
+            return attribute?.Code;
         }
     }
 }

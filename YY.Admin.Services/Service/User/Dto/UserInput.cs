@@ -9,7 +9,7 @@ namespace YY.Admin.Services.Service
     /// <summary>
     /// 获取用户分页列表输入参数
     /// </summary>
-    public class PageUserInput : BasePageInput
+    public class PageUserInput : PagedRequestBase
     {
         /// <summary>
         /// 租户Id
