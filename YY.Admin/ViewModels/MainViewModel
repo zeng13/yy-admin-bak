@@ -1,4 +1,4 @@
-﻿using YY.Admin.Views;
+using YY.Admin.Views;
 using YY.Admin.Core;
 using YY.Admin.EventBus;
 using YY.Admin.Services.Service.Auth;
