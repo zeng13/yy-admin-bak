@@ -1,4 +1,6 @@
-﻿using System.Windows.Controls;
+﻿
+using System.Windows.Controls;
+using YY.Admin.ViewModels.Base;
 
 namespace YY.Admin.Views
 {
@@ -11,5 +13,6 @@ namespace YY.Admin.Views
         {
             InitializeComponent();
         }
+   
     }
 }

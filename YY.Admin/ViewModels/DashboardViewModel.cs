@@ -29,17 +29,16 @@ namespace YY.Admin.ViewModels
     public class DashboardViewModel : BaseViewModel
     {
         private readonly ISysUserService _userService;
-        private readonly IEventAggregator _eventAggregator;
 
-        public DashboardViewModel(ISysUserService userService, IEventAggregator eventAggregator)
+        public DashboardViewModel(
+            ISysUserService userService,
+            IContainerExtension _container
+            ) : base(_container)
         {
-            _eventAggregator = eventAggregator;
           //  _eventAggregator.GetEvent<ThemeChangedEvent>().Subscribe(ApplyTheme);
             _userService = userService;
             Title = "仪表盘";
-
             LoadDashboardDataAsync();
-            _eventAggregator = eventAggregator;
         }
 
         public ObservableCollection<StatisticCard> StatisticCards { get; } = new();

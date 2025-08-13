@@ -5,7 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using YY.Admin.ViewModels;
+using YY.Admin.ViewModels.Base;
 using YY.Admin.Views;
+using YY.Admin.Views.Base;
 
 namespace YY.Admin
 {
@@ -29,6 +31,8 @@ namespace YY.Admin
             // 窗口注册
             containerRegistry.RegisterForNavigation<LoginWindow, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MainWindow, MainViewModel>();
+
+            containerRegistry.RegisterForNavigation<BaseDataGridView, BaseDataGridViewModel>();
         }
     }
 }

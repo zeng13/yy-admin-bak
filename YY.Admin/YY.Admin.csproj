@@ -18,7 +18,10 @@
 
   <ItemGroup>
     <Folder Include="Styles\" />
-    <Folder Include="Views\Dialog\" />
+    <Folder Include="ViewModels\Dialogs\" />
+    <Folder Include="ViewModels\System\" />
+    <Folder Include="Views\Dialogs\" />
+    <Folder Include="Views\System\" />
   </ItemGroup>
 
   <ItemGroup>
@@ -26,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\YY.Admin.Application\YY.Admin.Services\YY.Admin.Services.csproj" />
+    <ProjectReference Include="..\YY.Admin.Services\YY.Admin.Services.csproj" />
   </ItemGroup>
 
   <ItemGroup>

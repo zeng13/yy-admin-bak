@@ -31,11 +31,7 @@ namespace YY.Admin.ViewModels
     {
         private static readonly Dictionary<string, Type> _viewTypeCache = new Dictionary<string, Type>(StringComparer.OrdinalIgnoreCase);
         private readonly ISysAuthService _authService;
-        private readonly IRegionManager _regionManager;
-        private readonly ILoggerService _logger;
         private readonly ISysMenuService _sysMenuService;
-        private readonly IDialogService _dialogService;
-        private readonly IEventAggregator _eventAggregator;
         private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
         private string _menuLoadingMessage = "加载菜单中...";
@@ -43,19 +39,12 @@ namespace YY.Admin.ViewModels
 
         public MainViewModel(
             ISysAuthService authService, 
-            IRegionManager regionManager,
-            ILoggerService logger,
             ISysMenuService sysMenuService,
-            IDialogService dialogService,
-            IEventAggregator eventAggregator
-            )
+            IContainerExtension _container
+            ) :base(_container)
         {
-            _dialogService = dialogService;
-            _eventAggregator = eventAggregator;
             _authService = authService;
-            _regionManager = regionManager;
             Title = "后台管理系统";
-            _logger = logger;
             _sysMenuService = sysMenuService;
             // 订阅用户变更事件
             _currentUser = _authService.CurrentUser;
@@ -269,8 +258,8 @@ namespace YY.Admin.ViewModels
                 // 确保视图已加载后再导航
                     try
                     {
-                        // 延迟初始导航
-                        _regionManager.RequestNavigate("ContentRegion", nameof(DashboardView));
+                    // 延迟初始导航
+                     RequestNavigate("ContentRegion", nameof(DashboardView));
                     }
                     catch (Exception ex)
                     {
@@ -307,7 +296,7 @@ namespace YY.Admin.ViewModels
 
                 // 执行导航
                 Debug.WriteLine($"导航到: {menuItem.ViewName}");
-                _regionManager.RequestNavigate("ContentRegion", menuItem.ViewName);
+                RequestNavigate("ContentRegion", menuItem.ViewName);
             }
             catch (Exception ex)
             {
@@ -367,7 +356,7 @@ namespace YY.Admin.ViewModels
                 parameters.Add("ErrorMessage", error);
 
             // 导航到404页面
-            _regionManager.RequestNavigate("ContentRegion", "NotFoundView", parameters);
+            SafeNavigate("ContentRegion", "NotFoundView", parameters);
 
             // 重置菜单选择
             SelectedMenuItem = null;

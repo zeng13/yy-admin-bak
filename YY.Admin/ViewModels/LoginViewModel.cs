@@ -3,6 +3,7 @@ using YY.Admin.Core;
 using YY.Admin.EventBus;
 using YY.Admin.Services.Service.Auth;
 using YY.Admin.Services;
+using SqlSugar;
 
 namespace YY.Admin.ViewModels
 {
@@ -10,30 +11,23 @@ namespace YY.Admin.ViewModels
     public class LoginViewModel : BaseViewModel
     {
         private readonly ISysAuthService _authService;
-        private readonly IRegionManager _regionManager;
         private string _username = "admin";
         private string _password = "123456";
         private bool _rememberMe;
         private string _loginMessage = string.Empty;
-        private readonly ILoggerService _logger;
-        private readonly SysUserEventSubscriber _userEvent;
         public LoginViewModel(
             ISysAuthService authService,
-            IRegionManager regionManager,
-            ILoggerService logger,
-            SysUserEventSubscriber subscriber)
+            IContainerExtension _container
+            ) : base(_container)
         {
             _authService = authService;
-            _regionManager = regionManager;
             Title = "系统登录";
-
             LoginCommand = new DelegateCommand(async () => await LoginAsync(), CanLogin)
                 .ObservesProperty(() => Username)
                 .ObservesProperty(() => Password)
                 .ObservesProperty(() => IsLoading);
-            _logger = logger;
-            _userEvent= subscriber;
-            _userEvent.SubscribeEvents();
+            //_userEvent= subscriber;
+            //_userEvent.SubscribeEvents();
         }
 
         public string Username
@@ -93,7 +87,7 @@ namespace YY.Admin.ViewModels
                     System.Windows.Application.Current.MainWindow?.Hide();
                     System.Windows.Application.Current.MainWindow = mainWindow;
                     //把窗口和RegionManager 绑定一下即可
-                    RegionManager.SetRegionManager(mainWindow, _regionManager);
+                    SetRegionManager(mainWindow);
                     mainWindow.Show();
                 }
                 else

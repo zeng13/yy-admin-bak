@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.IO;
 using Org.BouncyCastle.Asn1;
 using Org.BouncyCastle.Asn1.GM;
 using Org.BouncyCastle.Asn1.X9;

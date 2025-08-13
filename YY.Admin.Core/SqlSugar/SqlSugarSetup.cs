@@ -26,11 +26,13 @@ namespace YY.Admin.Core.SqlSugar
     {
         // 多租户实例
         public static ITenant ITenant { get; set; }
+        
 
         // 是否正在处理种子数据
         private static bool _isHandlingSeedData = false;
         public static void AddSqlSugar(this IContainerRegistry containerRegistry,IConfiguration configuration)
         {
+            //var _logger = Container.Resolve<ILoggerService>();
             // 直接读取配置
             var dbOptions = configuration.GetSection("DbConnection").Get<DbConnectionOptions>();
             // 注册雪花Id

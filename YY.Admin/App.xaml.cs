@@ -45,6 +45,7 @@ namespace YY.Admin
             //后续调整为配置依赖注入（Prism Module）
             // 注册错误处理
             containerRegistry.RegisterSingleton<IErrorHandler, ErrorHandler>();
+            //全局错误处理
             containerRegistry.RegisterSingleton<GlobalExceptionHandler>();
 
             // 注册事件聚合器（Prism自带）
