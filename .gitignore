@@ -13,3 +13,8 @@
 /.vs/ProjectEvaluation
 /YY.Admin.Application/YY.Admin.Services/bin/Debug/net8.0
 /YY.Admin.Application/YY.Admin.Services/obj
+/YY.Admin.Core/obj
+/YY.Admin.Services/bin/Debug/net8.0-windows
+/YY.Admin.Services/obj
+/YY.Admin.Core/bin/Debug/net8.0-windows
+/TEsrt/obj
