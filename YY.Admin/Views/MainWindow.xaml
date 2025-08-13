@@ -28,6 +28,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="30"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="250"/>
@@ -204,6 +205,34 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                 Grid.Column="1" 
                 Background="#f0f2f5">
             <ContentControl prism:RegionManager.RegionName="ContentRegion"/>
+        </Border>
+        <!-- 新增底部版权栏 -->
+        <Border Grid.Row="2" 
+                Grid.ColumnSpan="2" 
+                Background="#f0f2f5"
+                BorderThickness="0,1,0,0"
+                BorderBrush="#e8e8e8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 左侧系统名称 -->
+                <TextBlock Text="YY科技有限公司K12"
+                           VerticalAlignment="Center"
+                           Margin="10,0"
+                           FontSize="12"
+                           Foreground="#666"/>
+
+                <!-- 右侧版权信息 -->
+                <TextBlock Grid.Column="1"
+                           Text="Copyright © 2024 YY All rights reserved."
+                           VerticalAlignment="Center"
+                           Margin="10,0"
+                           FontSize="12"
+                           Foreground="#666"/>
+            </Grid>
         </Border>
         <!-- 主题设置抽屉 -->
         <hc:Drawer x:Name="ThemeSettingsDrawer"

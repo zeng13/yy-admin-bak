@@ -1,5 +1,6 @@
 ﻿using YY.Admin.ViewModels;
 using YY.Admin.Views;
+using YY.Admin.Views.SysManage;
 
 namespace YY.Admin
 {
@@ -22,6 +23,9 @@ namespace YY.Admin
             // 窗口注册
             containerRegistry.RegisterForNavigation<LoginWindow, LoginViewModel>();
             containerRegistry.RegisterForNavigation<MainWindow, MainViewModel>();
+            // 注册视图（页面）
+            containerRegistry.RegisterForNavigation<UserManagementView>();
+            containerRegistry.RegisterForNavigation<RoleManagementView>();
         }
     }
 }
