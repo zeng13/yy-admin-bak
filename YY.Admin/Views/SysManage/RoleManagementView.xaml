@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:YY.Admin.Views.SysManage"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
+    <Grid Background="WhiteSmoke">
+        <Button Content="AlertDialogView"   x:Name="AlertDialogView" Command="{Binding AlertDialogCommand}"/>
     </Grid>
 </UserControl>

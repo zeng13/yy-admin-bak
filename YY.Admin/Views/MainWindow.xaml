@@ -219,7 +219,7 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
                 </Grid.ColumnDefinitions>
 
                 <!-- 左侧系统名称 -->
-                <TextBlock Text="YY科技有限公司K12"
+                <TextBlock Text="YY科技有限公司"
                            VerticalAlignment="Center"
                            Margin="10,0"
                            FontSize="12"

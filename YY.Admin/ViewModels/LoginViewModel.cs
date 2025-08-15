@@ -4,17 +4,20 @@ using YY.Admin.EventBus;
 using YY.Admin.Services.Service.Auth;
 using YY.Admin.Services;
 using System.Windows;
+using Microsoft.VisualBasic.ApplicationServices;
+using YY.Admin.Core.Session;
 
 namespace YY.Admin.ViewModels
 {
     // ViewModels/LoginViewModel.cs
-    public class LoginViewModel : BaseViewModel
+    public class LoginViewModel : BaseViewModel 
     {
         private readonly ISysAuthService _authService;
         private string _username = "admin";
         private string _password = "123456";
         private bool _rememberMe;
         private string _loginMessage = string.Empty;
+        public DelegateCommand LoginCommand { get; }
         public LoginViewModel(
             ISysAuthService authService,
             IContainerExtension _container
@@ -55,7 +58,7 @@ namespace YY.Admin.ViewModels
             set => SetProperty(ref _loginMessage, value);
         }
 
-        public DelegateCommand LoginCommand { get; }
+
 
         private bool CanLogin()
         {
@@ -82,6 +85,12 @@ namespace YY.Admin.ViewModels
 
                 if (response.Success)
                 {
+                    //设置会话
+                    AppSession.CurrentUser = response.User;
+                    // 设置用户上下文
+                    BaseViewModel.SetUserContext(response.User, response.Token);
+                    // 启动定时器
+                    BaseViewModel.StartTokenCheckTimer();
                     // 登录成功，打开主窗口
                     var container = ContainerLocator.Current;
                     var mainWindow = container.Resolve<MainWindow>();

@@ -121,7 +121,9 @@ namespace YY.Admin.Core.SqlSugar
                 Debug.WriteLine(log);
                // logger.Warning(log);
             };
-            var isSuperAdmin = AppSession.CurrentUser?.AccountType == AccountTypeEnum.SuperAdmin;
+            var currentUser = AppSession.CurrentUser;
+
+            var isSuperAdmin = currentUser?.AccountType == AccountTypeEnum.SuperAdmin;
 
             // 配置假删除过滤器，如果当前用户是超级管理员并且允许忽略软删除过滤器则不会应用
             if (!isSuperAdmin || !superAdminIgnoreIDeletedFilter)
@@ -131,7 +133,7 @@ namespace YY.Admin.Core.SqlSugar
             if (isSuperAdmin) return;
 
             // 配置租户过滤器
-            var tenantId = AppSession.CurrentUser?.TenantId ?? 0;
+            var tenantId = currentUser?.TenantId ?? 0;
             if (tenantId > 0)
                 db.QueryFilter.AddTableFilter<ITenantIdFilter>(u => u.TenantId == tenantId);
         }

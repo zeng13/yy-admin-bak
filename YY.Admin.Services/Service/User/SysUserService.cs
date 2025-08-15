@@ -21,15 +21,16 @@ namespace YY.Admin.Services.Service.User
 
         public async Task<SqlSugarPagedList<UserOutput>> PageAsync(PageUserInput input)
         {
+            var currentUser = AppSession.CurrentUser;
             //获取子节点Id集合(包含自己)
             var orgList = await _sysOrgService.GetChildIdListWithSelfById(input.OrgId);
             return await _dbContext.Queryable<SysUser>()
                        .LeftJoin<SysOrg>((u, a) => u.OrgId == a.Id)
                        .LeftJoin<SysPos>((u, a, b) => u.PosId == b.Id)
-                       //.Where(u => u.AccountType != AccountTypeEnum.SuperAdmin)
+                       .Where(u => u.AccountType != AccountTypeEnum.SuperAdmin)
                        .WhereIF(input.OrgId > 0, u => orgList.Contains(u.OrgId))
-                       //.WhereIF(!AppSession.CurrentUser.IsSuperAdmin, u => u.AccountType != AccountTypeEnum.SysAdmin)
-                       //.WhereIF(AppSession.CurrentUser.IsSuperAdmin && input.TenantId > 0, u => u.TenantId == input.TenantId)
+                       .WhereIF(!currentUser.IsSuperAdmin, u => u.AccountType != AccountTypeEnum.SysAdmin)
+                       .WhereIF(currentUser.IsSuperAdmin && input.TenantId > 0, u => u.TenantId == input.TenantId)
                        .WhereIF(!string.IsNullOrWhiteSpace(input.Account), u => u.Account.Contains(input.Account))
                        .WhereIF(!string.IsNullOrWhiteSpace(input.RealName), u => u.RealName.Contains(input.RealName))
                        .WhereIF(!string.IsNullOrWhiteSpace(input.PosName), (u, a, b) => b.Name.Contains(input.PosName))

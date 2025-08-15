@@ -6,16 +6,35 @@ using System.Threading.Tasks;
 
 namespace YY.Admin.Core.Session
 {
-    // 创建静态会话类
+    /// <summary>
+    /// 静态会话类
+    /// </summary>
     public static class AppSession
     {
-        private static readonly AsyncLocal<SysUser> _currentUser = new AsyncLocal<SysUser>();
+        private static SysUser _currentUser;
+        private static readonly object _lock = new object();
 
         public static SysUser CurrentUser
         {
-            get => _currentUser.Value!;
-            set => _currentUser.Value = value;
+            get
+            {
+                lock (_lock)
+                {
+                    return _currentUser;
+                }
+            }
+            set
+            {
+                lock (_lock)
+                {
+                    _currentUser = value;
+                }
+            }
         }
+
+        // 添加安全访问方法
+        public static bool IsAuthenticated => CurrentUser != null;
+        public static long? UserId => CurrentUser?.Id;
     }
 
 }

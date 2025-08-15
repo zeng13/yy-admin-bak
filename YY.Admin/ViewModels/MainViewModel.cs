@@ -48,7 +48,6 @@ namespace YY.Admin.ViewModels
             _sysMenuService = sysMenuService;
             // 订阅用户变更事件
             _currentUser = _authService.CurrentUser;
-            AppSession.CurrentUser = CurrentUser;
             _authService.UserChanged += OnUserChanged;
             LogoutCommand = new DelegateCommand(async () => await LogoutAsync());
             NavigateCommand = new DelegateCommand<MenuItem>(Navigate);
@@ -136,8 +135,8 @@ namespace YY.Admin.ViewModels
         private void OnUserChanged(object? sender, SysUser? user)
         {
             CurrentUser = user;
-            // 用户变更时刷新菜单
-            LoadMenuAsync();
+            //// 用户变更时刷新菜单
+            //LoadMenuAsync();
         }
         /// <summary>
         /// 异步加载菜单【后续使用缓存以及权限管理】

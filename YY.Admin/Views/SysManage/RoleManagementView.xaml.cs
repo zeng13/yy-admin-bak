@@ -20,9 +20,12 @@ namespace YY.Admin.Views.SysManage
     /// </summary>
     public partial class RoleManagementView : UserControl
     {
+
         public RoleManagementView()
         {
             InitializeComponent();
         }
+
+      
     }
 }

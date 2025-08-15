@@ -77,6 +77,7 @@ namespace YY.Admin
         protected override void OnExit(ExitEventArgs e)
         {
             _logger.Information("应用程序退出");
+            BaseViewModel.StopTokenCheckTimer();
             base.OnExit(e);
         }
     }

@@ -15,5 +15,6 @@
                 Pack://application:,,,/YY.Admin;component/Resources/Icon/#iconfont
             </FontFamily>
         </ResourceDictionary>
+        
     </Application.Resources>
 </prism:PrismApplication>
