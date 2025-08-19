@@ -10,6 +10,7 @@ using SqlSugar;
 using YY.Admin.Core;
 using YY.Admin.Core.BusinessException;
 using Org.BouncyCastle.Utilities.Encoders;
+using System.Diagnostics;
 namespace YY.Admin.Views
 {
     /// <summary>
@@ -26,8 +27,8 @@ namespace YY.Admin.Views
         {
             if (sender is TreeViewItem item && item.DataContext is MenuItem menuItem)
             {
-                var viewModel = DataContext as MainViewModel;
-                viewModel?.NavigateCommand.Execute(menuItem);
+                    var viewModel = DataContext as MainViewModel;
+                    viewModel?.NavigateCommand.Execute(menuItem);
             }
         }
 

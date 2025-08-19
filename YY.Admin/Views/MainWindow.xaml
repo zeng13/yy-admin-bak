@@ -5,13 +5,14 @@
            xmlns:prism="http://prismlibrary.com/"
 
            prism:ViewModelLocator.AutoWireViewModel="True"
-           xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+           xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks" xmlns:views="clr-namespace:YY.Admin.Views.Control"
            Icon="/Resources/Icon/logo.ico"
            Title="{Binding Title}"
            Width="1200"
            Height="800"
            WindowStartupLocation="CenterScreen"
            WindowState="Maximized">
+    
     <hc:Window.Resources>
         <!-- 添加主题设置面板的样式 -->
         <Style x:Key="ThemeSettingsPanelStyle" TargetType="Border">
@@ -201,11 +202,43 @@ FontFamily="{StaticResource AntDesignIcon}" Text="&#xe801;"/>-->
         </Border>
 
         <!-- 主内容区域 -->
-        <Border Grid.Row="1" 
-                Grid.Column="1" 
-                Background="#f0f2f5">
-            <ContentControl prism:RegionManager.RegionName="ContentRegion"/>
+        <Border Grid.Row="1" Grid.Column="1" Background="#f0f2f5">
+            <hc:TabControl
+        ItemsSource="{Binding OpenTabs}"
+        SelectedItem="{Binding SelectedTab, Mode=TwoWay}"
+        IsAnimationEnabled="True"
+        IsDraggable="True"
+        IsTabFillEnabled="True"
+        ShowCloseButton="False"
+        Margin="0,0,0,0">
+                
+                <!-- 标签头模板 -->
+                <hc:TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- 图标（你把 Icon 存为图标字符或资源） -->
+                            <TextBlock FontFamily="{StaticResource AntDesignIcon}" FontSize="14" Text="{Binding Icon}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                            <TextBlock Text="{Binding Header}" VerticalAlignment="Center"/>
+                            <!-- 关闭按钮 -->
+                            <Button  Command="{Binding CloseCommand}"
+                             Width="20" Height="20"
+                            Margin="8,0,0,0"
+                            Background="Transparent"
+                            VerticalAlignment="Center" Style="{StaticResource ButtonIcon.Small}" 
+                             hc:IconElement.Geometry="{StaticResource CloseGeometry}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </hc:TabControl.ItemTemplate>
+                <!-- 标签内容模板：使用我们自定义的 TabContentView -->
+                <hc:TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <!-- 每个标签内部都是一个 TabContentView，它会注册 Prism 区域并进行导航 -->
+                        <views:TabContentView RegionName="{Binding Id}" ViewName="{Binding ViewName}" />
+                    </DataTemplate>
+                </hc:TabControl.ContentTemplate>
+            </hc:TabControl>
         </Border>
+
         <!-- 新增底部版权栏 -->
         <Border Grid.Row="2" 
                 Grid.ColumnSpan="2" 

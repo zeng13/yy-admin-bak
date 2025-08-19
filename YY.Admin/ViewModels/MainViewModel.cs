@@ -15,6 +15,7 @@ using YY.Admin.Services;
 using YY.Admin.Services.Service.Auth;
 using YY.Admin.Services.Service.Menu;
 using YY.Admin.Views;
+using YY.Admin.Views.SysManage;
 
 namespace YY.Admin.ViewModels
 {
@@ -35,8 +36,26 @@ namespace YY.Admin.ViewModels
         private SysUser? _currentUser;
         private MenuItem? _selectedMenuItem;
         private string _menuLoadingMessage = "加载菜单中...";
-      
 
+        #region 标签集合
+        public ObservableCollection<TabItemModel> OpenTabs { get; } = new ObservableCollection<TabItemModel>();
+        private TabItemModel _selectedTab;
+        public TabItemModel SelectedTab
+        {
+            get => _selectedTab;
+            set
+            {
+                SetProperty(ref _selectedTab, value);
+                if (_selectedTab != null)
+                {
+                    // 当选中某个标签时，确保该标签内的区域已经加载并导航到指定视图
+                    // TabContentView 的 Loaded 会执行 RequestNavigate，一般不需要再次导航。
+                }
+            }
+        }
+        // 原来的 NavigateCommand 改为：
+        public DelegateCommand<MenuItem> NavigateCommand { get; }
+        #endregion
         public MainViewModel(
             ISysAuthService authService, 
             ISysMenuService sysMenuService,
@@ -50,8 +69,9 @@ namespace YY.Admin.ViewModels
             _currentUser = _authService.CurrentUser;
             _authService.UserChanged += OnUserChanged;
             LogoutCommand = new DelegateCommand(async () => await LogoutAsync());
-            NavigateCommand = new DelegateCommand<MenuItem>(Navigate);
             RetryLoadMenuCommand = new DelegateCommand(() => LoadMenuAsync());
+            // ...
+            NavigateCommand = new DelegateCommand<MenuItem>(menu => OpenOrActivateTab(menu));
             // 清空现有菜单
             MenuItems.Clear();
             // 异步初始化菜单
@@ -130,7 +150,6 @@ namespace YY.Admin.ViewModels
         }
  
         public DelegateCommand LogoutCommand { get; }
-        public DelegateCommand<MenuItem> NavigateCommand { get; }
         public DelegateCommand RetryLoadMenuCommand { get; }
         private void OnUserChanged(object? sender, SysUser? user)
         {
@@ -247,6 +266,88 @@ namespace YY.Admin.ViewModels
             //    });
             //}
         }
+
+        /// <summary>
+        /// 打开或激活一个标签页（若已打开则激活，否则新建）
+        /// </summary>
+        private void OpenOrActivateTab(MenuItem menuItem)
+        {
+            if (menuItem == null || string.IsNullOrEmpty(menuItem.ViewName))
+                return;
+
+            var existing = OpenTabs.FirstOrDefault(t => string.Equals(t.ViewName, menuItem.ViewName, StringComparison.OrdinalIgnoreCase));
+            if (existing != null)
+            {
+                // 延迟设置选中，防止 UI 尚未生成内容
+                System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    SelectedTab = existing;
+                }), DispatcherPriority.Background);
+                return;
+            }
+
+            var tab = new TabItemModel
+            {
+                Header = menuItem.Name,
+                Icon = menuItem.Icon,
+                ViewName = menuItem.ViewName
+            };
+
+            tab.CloseCommand = new DelegateCommand(() => CloseTab(tab));
+
+            OpenTabs.Add(tab);
+
+            // 延迟设置选中项，等待模板生成并触发 TabContentView.Loaded
+            System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                SelectedTab = tab;
+            }), DispatcherPriority.Background);
+        }
+
+        /// <summary>
+        /// 关闭标签并清理对应 Prism 区域
+        /// </summary>
+        private void CloseTab(TabItemModel tab)
+        {
+            if (tab == null) return;
+
+            try
+            {
+                // 先从 RegionManager 中移除该区域的内容
+                if (_regionManager.Regions.ContainsRegionWithName(tab.Id))
+                {
+                    var region = _regionManager.Regions[tab.Id];
+                    region.RemoveAll();
+                    _regionManager.Regions.Remove(tab.Id);
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"关闭标签移除 Region 出错: {ex.Message}");
+                _logger?.Error($"关闭标签移除 Region 出错: {ex.Message}", ex);
+            }
+
+            // 然后从集合中移除
+            var idx = OpenTabs.IndexOf(tab);
+            OpenTabs.Remove(tab);
+
+            // 如果被选中的标签被关闭，尝试选中邻近的标签
+            if (SelectedTab == tab)
+            {
+                if (OpenTabs.Any())
+                {
+                    var newIndex = Math.Min(idx, OpenTabs.Count - 1);
+                    SelectedTab = OpenTabs[newIndex];
+                }
+                else
+                {
+                    SelectedTab = null;
+                    // 如果需要，可以导航回默认 Dashboard
+                    // RequestNavigate("ContentRegion", nameof(DashboardView));
+                }
+            }
+        }
+
         /// <summary>
         /// 安排默认导航
         /// </summary>
@@ -254,19 +355,20 @@ namespace YY.Admin.ViewModels
         {
             System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
             {
-                // 确保视图已加载后再导航
-                    try
-                    {
-                    // 延迟初始导航
-                     RequestNavigate("ContentRegion", nameof(DashboardView));
-                    }
-                    catch (Exception ex)
-                    {
-                        Debug.WriteLine($"默认导航失败: {ex.Message}");
-                        _logger.Error($"默认导航失败: {ex.Message}", ex);
-                    }
+                try
+                {
+                    // 改为打开仪表盘标签而不是请求 ContentRegion
+                    // 假设你注册菜单或知道 Dashboard 的 ViewName 为 "DashboardView"
+                    //var fakeMenu = new MenuItem { Name = "仪表盘", ViewName = nameof(DashboardView), Icon = "&#xe8b8;" };
+                    var fakeMenu = new MenuItem { Name = "仪表盘", ViewName = nameof(DashboardView), Icon = ConvertHtmlEntityToUnicode("&#xe801;") };
+                    OpenOrActivateTab(fakeMenu);
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine($"默认导航失败: {ex.Message}");
+                    _logger.Error($"默认导航失败: {ex.Message}", ex);
+                }
             }), DispatcherPriority.ApplicationIdle);
-         
         }
         /// <summary>
         ///导航跳转
