@@ -10,7 +10,7 @@ namespace YY.Admin.ViewModels.Control
     public class PaginationDataGridViewModel<T> : BindableBase
     {
         private int _pageIndex = 1;
-        private int _pageSize = 50;
+        private int _pageSize = 1;
         private int _totalCount;
         private ObservableCollection<T> _data;
         private string _pageInfo;
